@@ -50,7 +50,8 @@ function buildGrid() {
     tile.className = `tile${a ? '' : ' empty'}`;
     tile.style.setProperty('--i', i);
     tile.innerHTML = a
-      ? `<div class="flip"><div class="face front"><span class="num">${i + 1}</span></div><div class="face back"><span class="ans"></span><span class="pts"></span></div></div>`
+      // f2 / f3 are blank sides of the drum, seen only in the Classic TV rolling reveal
+      ? `<div class="flip"><div class="face front"><span class="num">${i + 1}</span></div><div class="face f2"></div><div class="face f3"></div><div class="face back"><span class="ans"></span><span class="pts"></span></div></div>`
       : '<div class="flip"><div class="face front blank"></div></div>';
     if (a) { tile.querySelector('.ans').textContent = a.text; tile.querySelector('.pts').textContent = a.points; }
     grid.append(tile);

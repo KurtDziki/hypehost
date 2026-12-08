@@ -9,6 +9,7 @@ export const MAX_ANSWERS = 8;
 export const FM_QUESTIONS = 5;
 
 export const THEMES = {
+  retro: { name: 'Classic TV (rolling tiles)' },
   classic: { name: 'Studio Blue' },
   neon: { name: 'HypeHost Neon' },
   gold: { name: 'Black & Gold' },
