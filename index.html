@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>HypeHost</title>
+  <meta name="description" content="HypeHost — the sound board for game nights and game shows.">
+  <meta name="theme-color" content="#0b0a1f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HypeHost">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- splash / audio unlock -->
+  <div id="splash" class="splash">
+    <div class="splash-inner">
+      <img src="assets/logo.svg" alt="HypeHost" class="splash-logo">
+      <p class="tagline">The sound board for game nights &amp; game shows</p>
+      <div class="loader"><div id="loadBar" class="loader-bar"></div></div>
+      <p id="loadText" class="load-text">Building sounds…</p>
+      <button id="btnStart" class="btn-start" disabled>Start the Show</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/icon.svg" alt="" class="brand-icon">
+      <span class="wordmark"><b>HYPE</b><i>HOST</i></span>
+    </div>
+    <label class="board-pick">
+      <span class="eyebrow">Game</span>
+      <select id="boardSelect" aria-label="Game board"></select>
+    </label>
+    <div id="nowPlaying" class="now-playing" aria-live="polite"></div>
+    <div class="top-actions">
+      <button id="btnEdit" class="tb" title="Edit pads (E)"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4zM14 6l4 4"/></svg><span>Edit</span></button>
+      <button id="btnPatch" class="tb" title="Outputs &amp; patch"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 7h3a3 3 0 0 1 3 3v4a3 3 0 0 0 3 3"/></svg><span>Outputs</span></button>
+      <button id="btnMixer" class="tb" title="Show / hide mixer"><svg viewBox="0 0 24 24"><path d="M6 3v18M12 3v18M18 3v18"/><rect x="4" y="13" width="4" height="3" rx="1"/><rect x="10" y="7" width="4" height="3" rx="1"/><rect x="16" y="11" width="4" height="3" rx="1"/></svg><span>Mixer</span></button>
+      <button id="btnFade" class="tb tb-fade" title="Fade out everything (Esc)"><svg viewBox="0 0 24 24"><path d="M3 6h18L12 20z"/></svg><span>Fade All</span></button>
+      <button id="btnStop" class="tb tb-stop" title="Stop everything now (Space)"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span>STOP</span></button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="board" class="board" aria-label="Sound pads"></section>
+    <aside id="mixer" class="mixer" aria-label="Mixer"></aside>
+  </main>
+
+  <!-- pad editor -->
+  <div id="editor" class="sheet" hidden>
+    <div class="sheet-card">
+      <header class="sheet-head">
+        <h2>Edit Pad</h2>
+        <button class="x" data-close aria-label="Close">✕</button>
+      </header>
+      <div class="form">
+        <label>Label <input id="edLabel" maxlength="22"></label>
+        <label>Caption <input id="edSub" maxlength="24"></label>
+        <div class="row">
+          <label>Channel <select id="edBus"></select></label>
+          <label>Play mode
+            <select id="edMode">
+              <option value="retrigger">Restart on tap</option>
+              <option value="toggle">Tap on / tap off</option>
+              <option value="overlap">Stack (overlap)</option>
+              <option value="hold">Hold to play</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="edLoop"> Loop</label>
+          <label>Key <input id="edKey" maxlength="1" class="key-input" placeholder="—"></label>
+        </div>
+        <label>Pad volume <span id="edGainVal" class="val">0 dB</span>
+          <input type="range" id="edGain" min="-30" max="10" step="0.5">
+        </label>
+        <div class="sound-src">
+          <div><span class="eyebrow">Sound</span><div id="edSource" class="src-name"></div></div>
+          <div class="src-btns">
+            <button id="edPreview" class="btn">▶ Preview</button>
+            <label class="btn btn-primary">Load your own…<input type="file" id="edFile" accept="audio/*" hidden></label>
+            <button id="edReset" class="btn">Use built-in</button>
+          </div>
+          <p class="hint">Tip: you can also drag an audio file straight onto any pad. Your files stay on this device.</p>
+        </div>
+      </div>
+      <footer class="sheet-foot">
+        <button id="edRestore" class="btn btn-ghost">Reset pad to default</button>
+        <button class="btn btn-primary" data-close>Done</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- outputs & patch -->
+  <div id="patch" class="sheet" hidden>
+    <div class="sheet-card wide">
+      <header class="sheet-head">
+        <h2>Outputs &amp; Patch</h2>
+        <button class="x" data-close aria-label="Close">✕</button>
+      </header>
+      <div class="form">
+        <div class="row device-row">
+          <label class="grow">Audio interface
+            <select id="deviceSelect"></select>
+          </label>
+          <button id="btnDeviceNames" class="btn">Show device names</button>
+          <button id="btnDeviceRefresh" class="btn" title="Rescan devices">↻</button>
+        </div>
+        <p id="deviceInfo" class="hint"></p>
+        <div class="presets">
+          <span class="eyebrow">Quick presets</span>
+          <button class="btn chip" data-preset="stereo">All on 1-2</button>
+          <button class="btn chip" data-preset="four">4-out (Scarlett 4i4)</button>
+          <button class="btn chip" data-preset="x32">X32 USB (8 ch)</button>
+          <button class="btn chip" data-preset="split">Split L/R mono</button>
+        </div>
+        <div class="matrix-wrap"><table id="matrix" class="matrix"></table></div>
+        <p class="hint">Tap a cell to send that channel there. Stereo channels use the pair starting at the tapped output. Use <b>Ident</b> to play a test tone (high = left, low = right) and confirm the routing on your desk.</p>
+      </div>
+      <footer class="sheet-foot">
+        <span class="hint">Multi-channel output needs Chrome or Edge on a computer. See docs/X32-SETUP.md.</span>
+        <button class="btn btn-primary" data-close>Done</button>
+      </footer>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
