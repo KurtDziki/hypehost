@@ -1,0 +1,124 @@
+{
+  "hypehost": "survey-showdown",
+  "version": 1,
+  "title": "CHRISTMAS SHOWDOWN",
+  "rounds": [
+    {
+      "q": "Name something you'd find in a Nativity scene",
+      "mult": 1,
+      "answers": [
+        { "text": "Baby Jesus", "points": 26 },
+        { "text": "Mary", "points": 18 },
+        { "text": "Joseph", "points": 12 },
+        { "text": "Manger", "points": 10 },
+        { "text": "Sheep", "points": 8 },
+        { "text": "Wise Men", "points": 7 },
+        { "text": "Angel", "points": 6 },
+        { "text": "Donkey", "points": 5 },
+        { "text": "Star", "points": 4 }
+      ]
+    },
+    {
+      "q": "Name something the Wise Men might bring if they shopped today",
+      "mult": 1,
+      "answers": [
+        { "text": "Gift card", "points": 24 },
+        { "text": "Diapers", "points": 19 },
+        { "text": "Baby clothes", "points": 12 },
+        { "text": "Toys", "points": 10 },
+        { "text": "Fruitcake", "points": 8 },
+        { "text": "Car seat", "points": 7 },
+        { "text": "Baby monitor", "points": 6 },
+        { "text": "Stroller", "points": 5 },
+        { "text": "Socks", "points": 4 }
+      ]
+    },
+    {
+      "q": "Name something that could go wrong at a church Christmas pageant",
+      "mult": 2,
+      "answers": [
+        { "text": "Kid forgets lines", "points": 25 },
+        { "text": "Costume falls off", "points": 16 },
+        { "text": "Baby cries", "points": 13 },
+        { "text": "Sheep wanders off", "points": 10 },
+        { "text": "Halo falls off", "points": 8 },
+        { "text": "Someone trips", "points": 7 },
+        { "text": "Candle mishap", "points": 6 },
+        { "text": "Kid waves at mom", "points": 5 },
+        { "text": "Wise Man drops gift", "points": 4 }
+      ]
+    },
+    {
+      "q": "Name something people do during a long Christmas Eve service",
+      "mult": 3,
+      "answers": [
+        { "text": "Sing carols", "points": 22 },
+        { "text": "Light candles", "points": 17 },
+        { "text": "Fall asleep", "points": 14 },
+        { "text": "Pray", "points": 11 },
+        { "text": "Check the time", "points": 9 },
+        { "text": "Shush the kids", "points": 7 },
+        { "text": "Think about presents", "points": 6 },
+        { "text": "Cry happy tears", "points": 4 },
+        { "text": "Count ceiling tiles", "points": 3 }
+      ]
+    }
+  ],
+  "fast": [
+    {
+      "q": "Name an animal that might have been in the stable",
+      "answers": [
+        { "text": "Donkey", "points": 38 },
+        { "text": "Sheep", "points": 24 },
+        { "text": "Cow", "points": 17 },
+        { "text": "Camel", "points": 9 },
+        { "text": "Ox", "points": 5 },
+        { "text": "Chicken", "points": 3 }
+      ]
+    },
+    {
+      "q": "Name something you'd hate to find in your Christmas stocking",
+      "answers": [
+        { "text": "Coal", "points": 41 },
+        { "text": "Socks", "points": 18 },
+        { "text": "Toothbrush", "points": 11 },
+        { "text": "A bill", "points": 8 },
+        { "text": "Fruitcake", "points": 7 },
+        { "text": "Underwear", "points": 5 }
+      ]
+    },
+    {
+      "q": "Name a Christmas carol almost everyone knows the words to",
+      "answers": [
+        { "text": "Silent Night", "points": 36 },
+        { "text": "Jingle Bells", "points": 20 },
+        { "text": "Joy to the World", "points": 15 },
+        { "text": "O Come All Ye Faithful", "points": 9 },
+        { "text": "Away in a Manger", "points": 8 },
+        { "text": "Hark! The Herald", "points": 5 }
+      ]
+    },
+    {
+      "q": "Name something Mary and Joseph wish they'd packed for Bethlehem",
+      "answers": [
+        { "text": "Hotel reservation", "points": 30 },
+        { "text": "Food", "points": 22 },
+        { "text": "Blankets", "points": 15 },
+        { "text": "Diapers", "points": 11 },
+        { "text": "Extra clothes", "points": 8 },
+        { "text": "A map", "points": 5 }
+      ]
+    },
+    {
+      "q": "Name something people eat too much of at Christmas dinner",
+      "answers": [
+        { "text": "Ham", "points": 28 },
+        { "text": "Cookies", "points": 20 },
+        { "text": "Mashed potatoes", "points": 14 },
+        { "text": "Pie", "points": 12 },
+        { "text": "Turkey", "points": 10 },
+        { "text": "Rolls", "points": 6 }
+      ]
+    }
+  ]
+}
