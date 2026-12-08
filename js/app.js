@@ -2,6 +2,7 @@ import { Engine, posToDb } from './engine.js';
 import { renderSound, SOUNDS, SYNTH_VERSION } from './synth.js';
 import { loadSettings, saveSettings, putSound, getSound, deleteSound, putRendered, getRendered, pruneRendered } from './storage.js';
 import surveyShowdown from './boards/survey-showdown.js';
+import { initGame } from './feud/control.js';
 
 const BOARDS = [surveyShowdown];
 const BUSES = [
@@ -29,14 +30,15 @@ const h = (tag, attrs = {}, ...kids) => {
 // ------------------------------------------------------------------ state ---
 const S = Object.assign({
   boardId: BOARDS[0].id, mixer: {}, master: { pos: 0.75, mute: false }, patch: {},
-  deviceId: 'default', duck: { on: true, db: -12 }, exclusiveMusic: true, mixerOpen: true, pads: {},
+  deviceId: 'default', duck: { on: true, db: -12 }, exclusiveMusic: true, mixerOpen: true, pads: {}, tab: 'sounds',
 }, loadSettings());
 let saveT;
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => saveSettings(S), 250); };
 
 const engine = new Engine();
 const builtin = new Map(); // soundId -> AudioBuffer
-const custom = new Map(); // `${board}/${pad}` -> { buffer, name }
+const custom = new Map(); // `${board}/${pad}` -> [{ uid, name, type, data, buffer }]
+const cursor = new Map(); // padId -> index of the last track played
 let board = BOARDS.find((b) => b.id === S.boardId) || BOARDS[0];
 let editing = false;
 let editPadId = null;
@@ -66,20 +68,45 @@ function setOverride(id, patch) {
   S.pads[board.id][id] = { ...(S.pads[board.id][id] || {}), ...patch };
   save();
 }
-const bufferFor = (p) => custom.get(padKey(p.id))?.buffer || builtin.get(p.sound);
+// ---------------------------------------------------- multi-track pads ---
+// A pad can hold several tracks: its built-in variations and/or your own files.
+// Each tap plays the next one, in order or at random (never the same twice in a row).
+const builtinIds = (p) => (p.sound ? [p.sound, ...[...Array(Math.max(0, (p.variants || 1) - 1))].map((_, k) => `${p.sound}#${k + 2}`)] : []);
+const customTracks = (id) => custom.get(padKey(id)) || [];
+const usesBuiltin = (p) => p.useBuiltin ?? !customTracks(p.id).length;
+function tracks(p) {
+  const list = [];
+  if (usesBuiltin(p)) builtinIds(p).forEach((bid, k, all) => list.push({ kind: 'builtin', id: bid, name: all.length > 1 ? `HypeHost built-in · take ${k + 1}` : 'HypeHost built-in', buffer: builtin.get(bid) }));
+  customTracks(p.id).forEach((t) => list.push({ kind: 'custom', id: t.uid, name: t.name, buffer: t.buffer }));
+  return list;
+}
+function nextIndex(p, n) {
+  const last = cursor.has(p.id) ? cursor.get(p.id) : -1;
+  if (n <= 1) return 0;
+  if ((p.order || 'sequential') === 'random') {
+    let i; do { i = Math.floor(Math.random() * n); } while (i === last);
+    return i;
+  }
+  return (last + 1) % n;
+}
 
-function trigger(id) {
+function trigger(id, index = null) {
   const p = pad(id);
-  const buf = bufferFor(p);
-  if (!buf) return toast('That sound is still loading…');
+  const list = tracks(p);
+  if (!list.length) return toast('This pad has no sounds — open Edit to add some.');
+  // tapping a playing toggle pad stops it rather than advancing
+  if (p.mode === 'toggle' && index == null && engine.isPlaying(id)) { engine.stopPad(id, 0.6); return; }
+  const i = index ?? nextIndex(p, list.length);
+  const t = list[i];
+  if (!t.buffer) return toast('That sound is still loading…');
+  cursor.set(id, i);
   engine.resume();
-  engine.play(p, buf);
+  engine.play(p, t.buffer);
   flash(id);
+  if (editPadId === id) renderTrackList();
 }
 function flash(id) {
-  const el = $(`.pad[data-id="${id}"]`);
-  if (!el) return;
-  el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+  $$(`.pad[data-id="${id}"]`).forEach((el) => { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); });
 }
 
 function renderBoard() {
@@ -96,14 +123,16 @@ function renderBoard() {
 
 function padEl(id, color) {
   const p = pad(id);
-  const isCustom = custom.has(padKey(id));
-  const ready = isCustom || builtin.has(p.sound);
+  const list = tracks(p);
+  const isCustom = customTracks(id).length > 0;
+  const ready = list.some((t) => t.buffer);
   const el = h('button', { class: `pad${p.big ? ' big' : ''}${ready ? '' : ' loading'}`, 'data-id': id, style: `--c:${color}`, 'aria-label': `${p.label} ${p.sub || ''}` },
     h('span', { class: 'pad-ring' }),
     h('span', { class: 'pad-top' },
       h('span', { class: 'pad-key' }, (p.key || '').toUpperCase()),
       h('span', { class: 'pad-flags' },
-        isCustom ? h('span', { class: 'flag custom', title: 'Your own sound' }, '★') : null,
+        isCustom ? h('span', { class: 'flag custom', title: 'Has your own sounds' }, '★') : null,
+        list.length > 1 ? h('span', { class: 'flag multi', title: `${list.length} tracks, ${p.order === 'random' ? 'random' : 'in order'}` }, `${p.order === 'random' ? '⤨' : '→'}${list.length}`) : null,
         p.loop ? h('span', { class: 'flag', title: 'Loops' }, '∞') : null,
         h('span', { class: 'flag', title: p.mode }, MODE_ICON[p.mode]),
         h('span', { class: `bus-tag bus-${p.bus}` }, BUSES.find((b) => b.id === p.bus)?.name || p.bus))),
@@ -129,36 +158,54 @@ function padEl(id, color) {
   el.addEventListener('dragleave', () => el.classList.remove('drop'));
   el.addEventListener('drop', (e) => {
     e.preventDefault(); el.classList.remove('drop');
-    const f = e.dataTransfer.files?.[0];
-    if (f) loadFile(id, f);
+    const fs = [...(e.dataTransfer.files || [])];
+    if (fs.length) addFiles(id, fs);
   });
   return el;
 }
 function refreshPad(id) {
-  const old = $(`.pad[data-id="${id}"]`);
-  if (old) old.replaceWith(padEl(id, pad(id).color));
+  $$(`.pad[data-id="${id}"]`).forEach((old) => old.replaceWith(padEl(id, pad(id).color)));
 }
 
 // ---------------------------------------------------------- custom sounds ---
-async function loadFile(id, file) {
-  try {
-    const data = await file.arrayBuffer();
-    const buffer = await engine.ctx.decodeAudioData(data.slice(0));
-    custom.set(padKey(id), { buffer, name: file.name });
-    await putSound(padKey(id), { name: file.name, type: file.type, data });
-    refreshPad(id);
-    if (editPadId === id) fillEditor();
-    toast(`Loaded “${file.name}” on ${pad(id).label}`);
-  } catch (err) {
-    console.error(err);
-    toast('Could not read that file. Try MP3, WAV, M4A or OGG.');
+const uid = () => Math.random().toString(36).slice(2, 10);
+async function saveTracks(id) {
+  const list = customTracks(id);
+  if (!list.length) return deleteSound(padKey(id));
+  return putSound(padKey(id), { items: list.map(({ uid: u, name, type, data }) => ({ uid: u, name, type, data })) });
+}
+async function addFiles(id, files) {
+  const had = customTracks(id).length;
+  const list = [...customTracks(id)];
+  let ok = 0;
+  for (const file of files) {
+    try {
+      const data = await file.arrayBuffer();
+      const buffer = await engine.ctx.decodeAudioData(data.slice(0));
+      list.push({ uid: uid(), name: file.name, type: file.type, data, buffer });
+      ok++;
+    } catch (err) {
+      console.error(err);
+      toast(`Could not read “${file.name}”. Try MP3, WAV, M4A or OGG.`);
+    }
   }
+  if (!ok) return;
+  custom.set(padKey(id), list);
+  await saveTracks(id);
+  refreshPad(id);
+  if (editPadId === id) fillEditor();
+  const p = pad(id);
+  toast(`Added ${ok} sound${ok > 1 ? 's' : ''} to ${p.label}` + (!had && !usesBuiltin(p) ? ' — built-in sound switched off (turn it back on in Edit)' : ''));
 }
 async function loadCustomSounds() {
   for (const p of allPads()) {
     try {
       const rec = await getSound(padKey(p.id));
-      if (rec) custom.set(padKey(p.id), { buffer: await engine.ctx.decodeAudioData(rec.data.slice(0)), name: rec.name });
+      if (!rec) continue;
+      const items = rec.items || [{ uid: uid(), name: rec.name, type: rec.type, data: rec.data }]; // v1 single-file format
+      const list = [];
+      for (const it of items) list.push({ ...it, buffer: await engine.ctx.decodeAudioData(it.data.slice(0)) });
+      custom.set(padKey(p.id), list);
     } catch (e) { console.warn('custom sound failed', p.id, e); }
   }
 }
@@ -310,10 +357,46 @@ function fillEditor() {
   $('#edBus').value = p.bus; $('#edMode').value = p.mode; $('#edLoop').checked = !!p.loop;
   $('#edKey').value = (p.key || '').toUpperCase();
   $('#edGain').value = p.gain || 0; $('#edGainVal').textContent = `${p.gain > 0 ? '+' : ''}${p.gain || 0} dB`;
-  const c = custom.get(padKey(editPadId));
-  $('#edSource').innerHTML = '';
-  $('#edSource').append(c ? h('span', {}, h('b', { class: 'gold' }, '★ '), c.name) : h('span', {}, 'HypeHost built-in · ', h('i', {}, p.sound)));
-  $('#edReset').disabled = !c;
+  $('#edOrder').value = p.order || 'sequential';
+  const n = builtinIds(p).length;
+  $('#edBuiltin').checked = usesBuiltin(p);
+  $('#edBuiltin').disabled = !n;
+  $('#edBuiltinN').textContent = n > 1 ? `(${n} variations)` : '';
+  $('#edClear').disabled = !customTracks(editPadId).length;
+  renderTrackList();
+}
+function renderTrackList() {
+  const p = pad(editPadId);
+  const list = tracks(p);
+  const ul = $('#edTracks');
+  ul.innerHTML = '';
+  if (!list.length) { ul.append(h('li', { class: 'empty' }, 'No sounds on this pad yet — add some below.')); return; }
+  const last = cursor.has(p.id) ? cursor.get(p.id) : -1;
+  const next = p.order === 'random' ? -1 : (last + 1) % list.length;
+  const custList = customTracks(editPadId);
+  list.forEach((t, i) => {
+    const ci = custList.findIndex((c) => c.uid === t.id);
+    const move = async (d) => {
+      const arr = [...custList]; const j = ci + d;
+      if (j < 0 || j >= arr.length) return;
+      [arr[ci], arr[j]] = [arr[j], arr[ci]];
+      custom.set(padKey(editPadId), arr); cursor.delete(editPadId);
+      await saveTracks(editPadId); refreshPad(editPadId); renderTrackList();
+    };
+    const remove = async () => {
+      custom.set(padKey(editPadId), custList.filter((c) => c.uid !== t.id)); cursor.delete(editPadId);
+      await saveTracks(editPadId); refreshPad(editPadId); fillEditor();
+    };
+    ul.append(h('li', { class: `track${i === last ? ' last' : ''}` },
+      h('button', { class: 'tbtn play', title: 'Play this one', onclick: () => trigger(editPadId, i) }, '▶'),
+      h('span', { class: 'tname' }, t.kind === 'custom' ? h('b', { class: 'gold' }, '★ ') : null, t.name),
+      i === next ? h('span', { class: 'tag-next' }, 'next') : null,
+      i === last ? h('span', { class: 'tag-last' }, 'last played') : null,
+      t.kind === 'custom' ? h('span', { class: 'tctl' },
+        h('button', { class: 'tbtn', title: 'Move up', disabled: ci === 0, onclick: () => move(-1) }, '↑'),
+        h('button', { class: 'tbtn', title: 'Move down', disabled: ci === custList.length - 1, onclick: () => move(1) }, '↓'),
+        h('button', { class: 'tbtn del', title: 'Remove', onclick: remove }, '✕')) : null));
+  });
 }
 function bindEditor() {
   const upd = (patch) => { setOverride(editPadId, patch); refreshPad(editPadId); };
@@ -332,15 +415,18 @@ function bindEditor() {
     e.target.value = k.toUpperCase();
     upd({ key: k });
   });
-  $('#edFile').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) loadFile(editPadId, f); e.target.value = ''; });
+  $('#edFile').addEventListener('change', (e) => { const fs = [...e.target.files]; if (fs.length) addFiles(editPadId, fs); e.target.value = ''; });
   $('#edPreview').addEventListener('click', () => trigger(editPadId));
-  $('#edReset').addEventListener('click', async () => {
+  $('#edOrder').addEventListener('change', (e) => { upd({ order: e.target.value }); renderTrackList(); });
+  $('#edBuiltin').addEventListener('change', (e) => { upd({ useBuiltin: e.target.checked }); cursor.delete(editPadId); renderTrackList(); });
+  $('#edClear').addEventListener('click', async () => {
     custom.delete(padKey(editPadId)); await deleteSound(padKey(editPadId));
-    refreshPad(editPadId); fillEditor(); toast('Back to the built-in sound');
+    setOverride(editPadId, { useBuiltin: true }); cursor.delete(editPadId);
+    refreshPad(editPadId); fillEditor(); toast('Removed your sounds — back to the built-in');
   });
   $('#edRestore').addEventListener('click', async () => {
     if (S.pads[board.id]) delete S.pads[board.id][editPadId];
-    custom.delete(padKey(editPadId)); await deleteSound(padKey(editPadId));
+    custom.delete(padKey(editPadId)); await deleteSound(padKey(editPadId)); cursor.delete(editPadId);
     save(); refreshPad(editPadId); fillEditor(); toast('Pad reset');
   });
 }
@@ -441,6 +527,7 @@ function hideSheet(el) {
   el.classList.remove('open');
   setTimeout(() => { el.hidden = true; }, 200);
   if (el.id === 'editor') editPadId = null;
+  if (el.id === 'qsheet') game?.render();
 }
 $$('.sheet').forEach((el) => {
   el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('[data-close]')) hideSheet(el); });
@@ -498,9 +585,29 @@ function bindTop() {
 }
 
 // ----------------------------------------------------------------- start ----
+let game;
+function bindTabs() {
+  const set = (tab) => {
+    S.tab = tab; save();
+    $$('.main-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
+    $('#board').hidden = tab !== 'sounds';
+    $('#game').hidden = tab !== 'game';
+    if (tab === 'game') game.render();
+  };
+  $$('.main-tabs button').forEach((b) => b.addEventListener('click', () => set(b.dataset.tab)));
+  set(S.tab === 'game' ? 'game' : 'sounds');
+}
+
 async function boot() {
   bindTop(); bindEditor(); bindPatch();
   renderBoard(); renderMixer(); renderNowPlaying();
+  game = initGame({
+    root: $('#game'),
+    play: (id) => trigger(id),
+    padEl: (id) => { const p = allPads().find((x) => x.id === id); return p ? padEl(id, p.color) : null; },
+    toast, showSheet,
+  });
+  bindTabs();
   requestAnimationFrame(tick);
 
   const btn = $('#btnStart');
@@ -525,15 +632,15 @@ async function buildSounds() {
   const sr = engine.ctx.sampleRate;
   const cacheKey = (id) => `v${SYNTH_VERSION}/${id}/${sr}`;
   pruneRendered((k) => k.startsWith(`v${SYNTH_VERSION}/`)).catch(() => {});
-  const ids = [...new Set([...BOARDS.flatMap((b) => b.sections.flatMap((s) => s.pads.map((p) => p.sound))), 'ident'])]
-    .sort((a, b) => SOUNDS[a].dur - SOUNDS[b].dur);
+  const ids = [...new Set([...BOARDS.flatMap((b) => b.sections.flatMap((s) => s.pads.flatMap(builtinIds))), 'ident'])]
+    .sort((a, b) => SOUNDS[a.split('#')[0]].dur - SOUNDS[b.split('#')[0]].dur);
   const bar = $('#loadBar'), txt = $('#loadText');
   let done = 0;
   const finished = (id) => {
     done++;
     if (bar) bar.style.width = `${(done / ids.length) * 100}%`;
     if (txt) txt.textContent = done < ids.length ? `Building sounds… ${done}/${ids.length} — you can start now` : 'All sounds ready.';
-    $$(`.pad`).forEach((el) => { if (pad(el.dataset.id).sound === id) el.classList.remove('loading'); });
+    $$(`.pad`).forEach((el) => { if (builtinIds(pad(el.dataset.id)).includes(id)) el.classList.remove('loading'); });
   };
   const queue = [...ids];
   const worker = async () => {
@@ -552,6 +659,7 @@ async function buildSounds() {
   };
   const n = Math.max(2, Math.min(6, navigator.hardwareConcurrency || 4));
   await Promise.all([...Array(n)].map(worker));
+  game?.render();
 }
 boot();
 

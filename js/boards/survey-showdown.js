@@ -1,7 +1,8 @@
 // SURVEY SHOWDOWN — a Feud-style survey game board.
 // Each pad: id, label, sub (small caption), sound (built-in id from synth.js),
 // bus (music | sfx | crowd | timer), mode (toggle | retrigger | overlap | hold),
-// loop, gain (dB trim), key (keyboard shortcut).
+// loop, gain (dB trim), key (keyboard shortcut),
+// variants (how many built-in takes to generate), order (sequential | random).
 //
 // Modes:  toggle    tap to start, tap again to fade out
 //         retrigger tap restarts from the top
@@ -33,7 +34,7 @@ export default {
         { id: 'survey_says', label: 'Survey Says!', sub: 'Answer ding', sound: 'survey_says', bus: 'sfx', mode: 'retrigger', key: '8', big: true },
         { id: 'number_one', label: '#1 Answer', sub: 'Top answer', sound: 'number_one', bus: 'sfx', mode: 'retrigger', key: '9' },
         { id: 'answer_flip', label: 'Answer Flip', sub: 'Board reveal', sound: 'answer_flip', bus: 'sfx', mode: 'overlap', key: '0' },
-        { id: 'good_answer', label: 'Good Answer!', sub: 'Crowd cheer', sound: 'good_answer', bus: 'crowd', mode: 'overlap', key: 'q' },
+        { id: 'good_answer', variants: 3, order: 'random', label: 'Good Answer!', sub: 'Crowd cheer', sound: 'good_answer', bus: 'crowd', mode: 'overlap', key: 'q' },
         { id: 'point_tally', label: 'Point Tally', sub: 'Bank points', sound: 'point_tally', bus: 'sfx', mode: 'retrigger', key: 'w' },
       ],
     },
@@ -70,11 +71,11 @@ export default {
     },
     {
       title: 'Crowd', color: '#60a5fa', pads: [
-        { id: 'applause_short', label: 'Applause', sub: 'Short', sound: 'applause_short', bus: 'crowd', mode: 'overlap', key: 'z' },
-        { id: 'applause_long', label: 'Applause', sub: 'Long', sound: 'applause_long', bus: 'crowd', mode: 'retrigger', key: 'x' },
-        { id: 'cheer', label: 'Cheer', sub: 'Big reaction', sound: 'cheer', bus: 'crowd', mode: 'overlap', key: 'c' },
-        { id: 'ooh', label: 'Ooooh', sub: 'So close', sound: 'ooh', bus: 'crowd', mode: 'overlap', key: 'v' },
-        { id: 'laughter', label: 'Laughter', sub: 'Crowd laugh', sound: 'laughter', bus: 'crowd', mode: 'overlap', key: 'b' },
+        { id: 'applause_short', variants: 3, order: 'random', label: 'Applause', sub: 'Short', sound: 'applause_short', bus: 'crowd', mode: 'overlap', key: 'z' },
+        { id: 'applause_long', variants: 2, order: 'random', label: 'Applause', sub: 'Long', sound: 'applause_long', bus: 'crowd', mode: 'retrigger', key: 'x' },
+        { id: 'cheer', variants: 3, order: 'random', label: 'Cheer', sub: 'Big reaction', sound: 'cheer', bus: 'crowd', mode: 'overlap', key: 'c' },
+        { id: 'ooh', variants: 3, order: 'random', label: 'Ooooh', sub: 'So close', sound: 'ooh', bus: 'crowd', mode: 'overlap', key: 'v' },
+        { id: 'laughter', variants: 3, order: 'random', label: 'Laughter', sub: 'Crowd laugh', sound: 'laughter', bus: 'crowd', mode: 'overlap', key: 'b' },
         { id: 'drumroll', label: 'Drumroll', sub: 'Build-up', sound: 'drumroll', bus: 'sfx', mode: 'retrigger', key: 'n' },
       ],
     },

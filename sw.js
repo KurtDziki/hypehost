@@ -1,8 +1,9 @@
 // HypeHost service worker: lets the app open with no internet connection.
 // Network first (so updates show up right away), cache as the fallback.
-const CACHE = 'hypehost-v1';
+const CACHE = 'hypehost-v2';
 const FILES = [
   './', 'index.html', 'css/styles.css', 'manifest.webmanifest',
+  'board.html', 'css/board.css', 'js/feud/game.js', 'js/feud/control.js', 'js/feud/display.js',
   'js/app.js', 'js/engine.js', 'js/synth.js', 'js/storage.js', 'js/boards/survey-showdown.js',
   'assets/icon.svg', 'assets/logo.svg', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png',
 ];

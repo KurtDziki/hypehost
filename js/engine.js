@@ -134,8 +134,7 @@ export class Engine extends EventTarget {
     if (!buffer) return null;
     const c = this.ctx, bus = this.buses[pad.bus] || Object.values(this.buses)[0];
     const existing = [...this.voices].filter((v) => v.padId === pad.id);
-    if (pad.mode === 'toggle' && existing.length) { existing.forEach((v) => this.stopVoice(v, 0.6)); return null; }
-    if (pad.mode === 'retrigger' || pad.mode === 'hold') existing.forEach((v) => this.stopVoice(v, 0.03));
+    if (pad.mode === 'retrigger' || pad.mode === 'hold' || pad.mode === 'toggle') existing.forEach((v) => this.stopVoice(v, 0.03));
     if (exclusive && bus.ducked) {
       [...this.voices].filter((v) => v.bus === bus.id && v.padId !== pad.id).forEach((v) => this.stopVoice(v, 1.2));
     }

@@ -338,7 +338,7 @@ function voice(st, dest, t, dur, { f0 = 150, glide = [], v1 = 'ah', v2 = null, g
   const p = out.gain;
   if (pulses) {
     p.setValueAtTime(0, t);
-    pulses.forEach(([pt, pd, pv]) => { p.setValueAtTime(0, t + pt); p.linearRampToValueAtTime(gain * pv, t + pt + 0.018); p.exponentialRampToValueAtTime(0.001, t + pt + pd); });
+    pulses.forEach(([pt, pd, pv]) => { pt = Math.max(0, t + pt) - t; p.setValueAtTime(0, t + pt); p.linearRampToValueAtTime(gain * pv, t + pt + 0.018); p.exponentialRampToValueAtTime(0.001, t + pt + pd); });
   } else {
     adsr(p, t, dur, { a: rand(0.06, 0.18), d: 0.3, s: 0.85, r: 0.35, peak: gain });
   }
@@ -638,7 +638,7 @@ function countdown(st, secs) {
 
 // ------------------------------------------------------------- rendering ----
 export async function renderSound(id, sampleRate) {
-  const def = SOUNDS[id];
+  const def = SOUNDS[id.split('#')[0]]; // 'cheer#2' = a second take of 'cheer'
   if (!def) throw new Error(`Unknown sound: ${id}`);
   const tail = def.loop ? 2.5 : 0.6;
   const len = Math.ceil((def.dur + tail) * sampleRate);

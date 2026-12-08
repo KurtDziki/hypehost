@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HypeHost · Game Board</title>
+  <meta name="theme-color" content="#04123d">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/board.css">
+</head>
+<body>
+  <div id="stage" class="stage theme-classic">
+    <div class="backdrop"><i></i><i></i><i></i></div>
+
+    <!-- TITLE -->
+    <section class="view v-title" data-view="title">
+      <div class="title-lights"></div>
+      <h1 id="tTitle" class="big-title">SURVEY SHOWDOWN</h1>
+      <div class="versus">
+        <div class="vs-team" id="tTeam0">Team A</div>
+        <div class="vs">VS</div>
+        <div class="vs-team" id="tTeam1">Team B</div>
+      </div>
+    </section>
+
+    <!-- MAIN BOARD -->
+    <section class="view v-main" data-view="main">
+      <header class="hdr">
+        <div class="team" data-team="0"><div class="tname"></div><div class="tscore">0</div></div>
+        <div class="bank">
+          <div class="blabel">ROUND</div>
+          <div class="bval" id="bank">0</div>
+          <div class="mult" id="mult"></div>
+        </div>
+        <div class="team" data-team="1"><div class="tname"></div><div class="tscore">0</div></div>
+      </header>
+      <div class="question" id="question"></div>
+      <div class="frame">
+        <div class="bulbs"></div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <div class="strike-dots" id="strikeDots"><i></i><i></i><i></i></div>
+    </section>
+
+    <!-- FAST MONEY -->
+    <section class="view v-fast" data-view="fast">
+      <header class="fm-head">
+        <div class="fm-title">FAST MONEY</div>
+        <div class="clock" id="clock"><span>20</span></div>
+      </header>
+      <div class="fm-board">
+        <div class="fm-col" data-p="0"></div>
+        <div class="fm-col" data-p="1"></div>
+      </div>
+      <footer class="fm-foot">
+        <div class="fm-total"><span>TOTAL</span><b id="fmTotal">0</b></div>
+        <div class="fm-goal">GOAL <b id="fmGoal">200</b></div>
+      </footer>
+    </section>
+
+    <!-- overlays -->
+    <div class="xover" id="xover"></div>
+    <div class="banner" id="banner"><span></span></div>
+    <canvas class="confetti" id="confetti" width="1920" height="1080"></canvas>
+  </div>
+  <div class="fs-hint" id="fsHint">Double-click or press <b>F</b> for full screen</div>
+  <script type="module" src="js/feud/display.js"></script>
+</body>
+</html>
