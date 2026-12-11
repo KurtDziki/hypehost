@@ -27,6 +27,11 @@ export function initGame({ root, play, padEl, toast, showSheet }) {
   // commit: save, tell the display, and optionally rebuild the controls
   const commit = (rerender = true) => { saveGame(g); broadcast(); if (rerender) render(); };
 
+  // Reveal rest: one answer every REST_GAP ms
+  const REST_GAP = 3000;
+  let restTimer = null;
+  const stopRest = () => { const was = !!restTimer; clearTimeout(restTimer); restTimer = null; return was; };
+
   // ------------------------------------------------------------ actions ---
   const A = {
     view(v) { g.view = v; commit(); },
@@ -43,10 +48,20 @@ export function initGame({ root, play, padEl, toast, showSheet }) {
       }
       commit();
     },
+    // Reveal the unrevealed answers one at a time, 3 seconds apart, so the
+    // host has time to read each one out. Tap again to stop.
     revealRest() {
-      const r = currentRound(g);
-      const todo = r.answers.map((_, i) => i).filter((i) => !g.revealed[i]);
-      todo.forEach((i, k) => setTimeout(() => { g.revealed[i] = true; sound('answer_flip'); commit(); }, k * 550));
+      if (stopRest()) return render();
+      const round = g.round;
+      const todo = currentRound(g).answers.map((_, i) => i).filter((i) => !g.revealed[i]);
+      const next = () => {
+        const i = todo.shift();
+        if (i === undefined || g.round !== round) { stopRest(); return render(); }
+        if (!g.revealed[i]) { g.revealed[i] = true; sound('answer_flip'); }
+        restTimer = todo.length ? setTimeout(next, REST_GAP) : null;
+        commit();
+      };
+      next();
     },
     strike() {
       g.strikes = Math.min(3, g.strikes + 1);
@@ -64,8 +79,9 @@ export function initGame({ root, play, padEl, toast, showSheet }) {
       toast(`${g.teams[t].name} banks the points!`);
     },
     clearBank() { g.bank = 0; g.banked = []; commit(); },
-    resetRound() { g.revealed = []; g.banked = []; g.bank = 0; g.strikes = 0; commit(); },
+    resetRound() { stopRest(); g.revealed = []; g.banked = []; g.bank = 0; g.strikes = 0; commit(); },
     goRound(i) {
+      stopRest();
       if (i < 0 || i >= g.rounds.length) return;
       if (g.bank) toast('Heads up: the bank wasn’t awarded — it was cleared.');
       g.round = i; g.revealed = []; g.banked = []; g.bank = 0; g.strikes = 0;
@@ -73,6 +89,7 @@ export function initGame({ root, play, padEl, toast, showSheet }) {
       commit();
     },
     newGame() {
+      stopRest();
       if (!confirm('Start a new game? Scores and the board reset; your questions stay.')) return;
       g.teams.forEach((t) => { t.score = 0; });
       g.round = 0; g.revealed = []; g.banked = []; g.bank = 0; g.strikes = 0; g.view = 'title';
@@ -165,7 +182,7 @@ export function initGame({ root, play, padEl, toast, showSheet }) {
         h('button', { class: 'btn chip', onclick: A.soloStrike, title: 'Shows one big X without counting it (face-off miss)' }, 'Face-off ✕'),
         h('button', { class: 'btn chip', onclick: A.clearStrikes, disabled: !g.strikes }, 'Clear ✕'),
         h('span', { class: 'g-spacer' }),
-        h('button', { class: 'btn chip', onclick: A.revealRest }, 'Reveal rest'),
+        h('button', { class: `btn chip${restTimer ? ' on' : ''}`, onclick: A.revealRest, title: 'Shows the hidden answers one at a time, 3 seconds apart. Tap again to stop.' }, restTimer ? '■ Stop reveal' : 'Reveal rest'),
         h('button', { class: 'btn chip', onclick: A.resetRound }, 'Reset round')),
       h('div', { class: 'g-actions' },
         toggle('Add reveals to bank', 'addToBank'), toggle('Show question on TV', 'showQuestion'), toggle('Auto sounds', 'autoSounds'),

@@ -182,7 +182,7 @@ function roundStep(r, i, H) {
       `Award the round to the winner, then reveal any answers still hidden.`,
     ] },
     { type: 'quips', lines: extra.quips || ['Good answer! Good answer!', 'Survey says…', 'Ooh, so close!'] },
-    { type: 'cue', kind: 'board', text: '“+ Bank → team”, then Reveal rest' },
+    { type: 'cue', kind: 'board', text: '“+ Bank → team”, then Reveal rest (one answer every 3 seconds: read each one out)' },
   ] };
 }
 
