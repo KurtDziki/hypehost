@@ -23,6 +23,7 @@ export const BUILTIN_SETS = [
   { id: 'bible-10', name: 'Bible Showdown 10', url: 'question-sets/bible-10.json' },
   { id: 'bible-extended-1', name: 'Extended Bible Game 1 (20 rounds)', url: 'question-sets/bible-extended-1.json' },
   { id: 'bible-extended-2', name: 'Extended Bible Game 2 (20 rounds)', url: 'question-sets/bible-extended-2.json' },
+  { id: 'eyewitness', name: 'Eyewitness Showdown (lighthearted Bible)', url: 'question-sets/eyewitness-showdown.json' },
 ];
 
 export const THEMES = {

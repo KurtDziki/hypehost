@@ -1,0 +1,594 @@
+{
+  "hypehost": "survey-showdown",
+  "version": 1,
+  "id": "eyewitness",
+  "title": "EYEWITNESS SHOWDOWN",
+  "rounds": [
+    {
+      "q": "We asked 100 Israelites in the wilderness: Name something you complained about",
+      "answers": [
+        {
+          "text": "No water",
+          "points": 22,
+          "ref": "Exodus 17:3"
+        },
+        {
+          "text": "Manna… again",
+          "points": 17,
+          "ref": "Numbers 11:6"
+        },
+        {
+          "text": "No meat",
+          "points": 11,
+          "ref": "Numbers 11:4"
+        },
+        {
+          "text": "Missing Egypt’s cucumbers & melons",
+          "points": 7,
+          "ref": "Numbers 11:5"
+        },
+        {
+          "text": "Missing the onions & garlic",
+          "points": 5,
+          "ref": "Numbers 11:5"
+        },
+        {
+          "text": "Giants in the Promised Land",
+          "points": 4,
+          "ref": "Numbers 13:33"
+        },
+        {
+          "text": "“Were there no graves in Egypt?”",
+          "points": 3,
+          "ref": "Exodus 14:11"
+        },
+        {
+          "text": "Moses took too long on the mountain",
+          "points": 2,
+          "ref": "Exodus 32:1"
+        }
+      ],
+      "mult": 1
+    },
+    {
+      "q": "We asked 100 guests at the wedding in Cana: Name something you remember about the party",
+      "answers": [
+        {
+          "text": "Water turned into wine",
+          "points": 27,
+          "ref": "John 2:9"
+        },
+        {
+          "text": "They ran out of wine",
+          "points": 18,
+          "ref": "John 2:3"
+        },
+        {
+          "text": "Best wine saved for last",
+          "points": 13,
+          "ref": "John 2:10"
+        },
+        {
+          "text": "Six big stone water jars",
+          "points": 9,
+          "ref": "John 2:6"
+        },
+        {
+          "text": "Jesus’ mother was there",
+          "points": 6,
+          "ref": "John 2:1"
+        },
+        {
+          "text": "Servants filled jars to the brim",
+          "points": 4,
+          "ref": "John 2:7"
+        },
+        {
+          "text": "Jesus’ disciples came too",
+          "points": 3,
+          "ref": "John 2:2"
+        },
+        {
+          "text": "The head waiter was confused",
+          "points": 2,
+          "ref": "John 2:9-10"
+        }
+      ],
+      "mult": 1
+    },
+    {
+      "q": "We asked 100 of Noah’s neighbors: Name something weird Noah was doing",
+      "answers": [
+        {
+          "text": "Building a giant boat",
+          "points": 24,
+          "ref": "Genesis 6:14"
+        },
+        {
+          "text": "Rounding up animals two by two",
+          "points": 17,
+          "ref": "Genesis 6:19-20"
+        },
+        {
+          "text": "Stocking up tons of food",
+          "points": 12,
+          "ref": "Genesis 6:21"
+        },
+        {
+          "text": "Covering it in tar inside and out",
+          "points": 8,
+          "ref": "Genesis 6:14"
+        },
+        {
+          "text": "Seven pairs of some animals",
+          "points": 6,
+          "ref": "Genesis 7:2"
+        },
+        {
+          "text": "Only putting in one door",
+          "points": 4,
+          "ref": "Genesis 6:16"
+        },
+        {
+          "text": "Preaching about righteousness",
+          "points": 3,
+          "ref": "2 Peter 2:5"
+        },
+        {
+          "text": "Adding a window up top",
+          "points": 2,
+          "ref": "Genesis 6:16"
+        }
+      ],
+      "mult": 2
+    },
+    {
+      "q": "We asked 100 people in the crowd of 5,000: Name something about lunch that day",
+      "answers": [
+        {
+          "text": "Five loaves",
+          "points": 20,
+          "ref": "John 6:9"
+        },
+        {
+          "text": "Two fish",
+          "points": 15,
+          "ref": "John 6:9"
+        },
+        {
+          "text": "Twelve baskets of leftovers",
+          "points": 11,
+          "ref": "John 6:13"
+        },
+        {
+          "text": "A boy shared his lunch",
+          "points": 8,
+          "ref": "John 6:9"
+        },
+        {
+          "text": "Everyone ate till they were full",
+          "points": 6,
+          "ref": "John 6:12"
+        },
+        {
+          "text": "We sat on the grass",
+          "points": 4,
+          "ref": "John 6:10"
+        },
+        {
+          "text": "Jesus gave thanks first",
+          "points": 3,
+          "ref": "John 6:11"
+        },
+        {
+          "text": "Barley bread",
+          "points": 2,
+          "ref": "John 6:9"
+        }
+      ],
+      "mult": 3
+    }
+  ],
+  "fastPool": [
+    {
+      "q": "We asked 100 sailors on Jonah’s ship: Name something that happened on the trip",
+      "answers": [
+        {
+          "text": "A huge storm",
+          "points": 25,
+          "ref": "Jonah 1:4"
+        },
+        {
+          "text": "Threw Jonah overboard",
+          "points": 18,
+          "ref": "Jonah 1:15"
+        },
+        {
+          "text": "Jonah slept through it",
+          "points": 13,
+          "ref": "Jonah 1:5"
+        },
+        {
+          "text": "Threw the cargo overboard",
+          "points": 10,
+          "ref": "Jonah 1:5"
+        },
+        {
+          "text": "Everyone prayed to their gods",
+          "points": 7,
+          "ref": "Jonah 1:5"
+        },
+        {
+          "text": "Cast lots",
+          "points": 5,
+          "ref": "Jonah 1:7"
+        }
+      ]
+    },
+    {
+      "q": "We asked 100 Egyptians: Name a plague that ruined your week",
+      "answers": [
+        {
+          "text": "Frogs",
+          "points": 20,
+          "ref": "Exodus 8:6"
+        },
+        {
+          "text": "Locusts",
+          "points": 15,
+          "ref": "Exodus 10:14"
+        },
+        {
+          "text": "Water turned to blood",
+          "points": 11,
+          "ref": "Exodus 7:20"
+        },
+        {
+          "text": "Darkness",
+          "points": 8,
+          "ref": "Exodus 10:22"
+        },
+        {
+          "text": "Flies",
+          "points": 6,
+          "ref": "Exodus 8:24"
+        },
+        {
+          "text": "Hail",
+          "points": 5,
+          "ref": "Exodus 9:23"
+        }
+      ]
+    },
+    {
+      "q": "We asked 100 lions in Daniel’s den: Name a reason you didn’t eat Daniel",
+      "answers": [
+        {
+          "text": "An angel shut our mouths",
+          "points": 42,
+          "ref": "Daniel 6:22"
+        },
+        {
+          "text": "He was innocent",
+          "points": 28,
+          "ref": "Daniel 6:22"
+        },
+        {
+          "text": "He trusted God",
+          "points": 19,
+          "ref": "Daniel 6:23"
+        }
+      ]
+    },
+    {
+      "q": "We asked 100 people inside Jericho: Name something you heard outside the walls",
+      "answers": [
+        {
+          "text": "Trumpets",
+          "points": 24,
+          "ref": "Joshua 6:20"
+        },
+        {
+          "text": "A great shout",
+          "points": 19,
+          "ref": "Joshua 6:20"
+        },
+        {
+          "text": "The walls falling down",
+          "points": 14,
+          "ref": "Joshua 6:20"
+        },
+        {
+          "text": "Marching around the city",
+          "points": 11,
+          "ref": "Joshua 6:14"
+        },
+        {
+          "text": "Total silence",
+          "points": 8,
+          "ref": "Joshua 6:10"
+        }
+      ]
+    },
+    {
+      "q": "We asked 100 people at Pentecost: Name something unusual you saw or heard",
+      "answers": [
+        {
+          "text": "A rushing wind",
+          "points": 31,
+          "ref": "Acts 2:2"
+        },
+        {
+          "text": "Tongues of fire",
+          "points": 21,
+          "ref": "Acts 2:3"
+        },
+        {
+          "text": "People speaking other languages",
+          "points": 14,
+          "ref": "Acts 2:4-6"
+        },
+        {
+          "text": "Peter preaching",
+          "points": 10,
+          "ref": "Acts 2:14"
+        },
+        {
+          "text": "“They must be drunk!”",
+          "points": 7,
+          "ref": "Acts 2:13"
+        },
+        {
+          "text": "3,000 baptized",
+          "points": 5,
+          "ref": "Acts 2:41"
+        }
+      ]
+    },
+    {
+      "q": "We asked 100 Philistines: Name something about our guy Goliath",
+      "answers": [
+        {
+          "text": "Super tall",
+          "points": 29,
+          "ref": "1 Samuel 17:4"
+        },
+        {
+          "text": "Bronze helmet",
+          "points": 19,
+          "ref": "1 Samuel 17:5"
+        },
+        {
+          "text": "Huge spear",
+          "points": 12,
+          "ref": "1 Samuel 17:7"
+        },
+        {
+          "text": "Heavy armor",
+          "points": 8,
+          "ref": "1 Samuel 17:5"
+        },
+        {
+          "text": "Trash-talked for 40 days",
+          "points": 5,
+          "ref": "1 Samuel 17:10, 16"
+        },
+        {
+          "text": "Had a shield carrier",
+          "points": 3,
+          "ref": "1 Samuel 17:7"
+        }
+      ]
+    },
+    {
+      "q": "We asked 100 people of Nineveh: Name something you did after Jonah preached",
+      "answers": [
+        {
+          "text": "Fasted",
+          "points": 34,
+          "ref": "Jonah 3:5"
+        },
+        {
+          "text": "Wore sackcloth",
+          "points": 21,
+          "ref": "Jonah 3:5"
+        },
+        {
+          "text": "Believed God",
+          "points": 13,
+          "ref": "Jonah 3:5"
+        },
+        {
+          "text": "Turned from evil",
+          "points": 8,
+          "ref": "Jonah 3:10"
+        },
+        {
+          "text": "The king sat in ashes",
+          "points": 5,
+          "ref": "Jonah 3:6"
+        },
+        {
+          "text": "Put sackcloth on the animals",
+          "points": 3,
+          "ref": "Jonah 3:8"
+        }
+      ]
+    },
+    {
+      "q": "We asked 100 shepherds near Bethlehem: Name something about that night",
+      "answers": [
+        {
+          "text": "An angel showed up",
+          "points": 22,
+          "ref": "Luke 2:9"
+        },
+        {
+          "text": "We were terrified",
+          "points": 15,
+          "ref": "Luke 2:9"
+        },
+        {
+          "text": "A choir of angels",
+          "points": 11,
+          "ref": "Luke 2:13"
+        },
+        {
+          "text": "Baby in a manger",
+          "points": 7,
+          "ref": "Luke 2:16"
+        },
+        {
+          "text": "Bright glory all around",
+          "points": 5,
+          "ref": "Luke 2:9"
+        },
+        {
+          "text": "We told everybody",
+          "points": 4,
+          "ref": "Luke 2:17"
+        }
+      ]
+    },
+    {
+      "q": "We asked 100 people in Jericho: Name something about Zacchaeus",
+      "answers": [
+        {
+          "text": "He was short",
+          "points": 29,
+          "ref": "Luke 19:3"
+        },
+        {
+          "text": "Climbed a tree",
+          "points": 19,
+          "ref": "Luke 19:4"
+        },
+        {
+          "text": "Tax collector",
+          "points": 12,
+          "ref": "Luke 19:2"
+        },
+        {
+          "text": "He was rich",
+          "points": 7,
+          "ref": "Luke 19:2"
+        },
+        {
+          "text": "Jesus came to his house",
+          "points": 5,
+          "ref": "Luke 19:5"
+        },
+        {
+          "text": "Paid people back four times",
+          "points": 3,
+          "ref": "Luke 19:8"
+        },
+        {
+          "text": "Gave half to the poor",
+          "points": 2,
+          "ref": "Luke 19:8"
+        }
+      ]
+    },
+    {
+      "q": "We asked 100 Israelites at the Red Sea: Name something you saw",
+      "answers": [
+        {
+          "text": "Walls of water",
+          "points": 25,
+          "ref": "Exodus 14:22"
+        },
+        {
+          "text": "Dry ground",
+          "points": 16,
+          "ref": "Exodus 14:22"
+        },
+        {
+          "text": "Pharaoh’s chariots",
+          "points": 10,
+          "ref": "Exodus 14:23"
+        },
+        {
+          "text": "Moses stretched out his hand",
+          "points": 6,
+          "ref": "Exodus 14:21"
+        },
+        {
+          "text": "A pillar of cloud",
+          "points": 4,
+          "ref": "Exodus 14:19"
+        },
+        {
+          "text": "Strong east wind",
+          "points": 3,
+          "ref": "Exodus 14:21"
+        },
+        {
+          "text": "Miriam with a tambourine",
+          "points": 2,
+          "ref": "Exodus 15:20"
+        }
+      ]
+    }
+  ],
+  "host": {
+    "event": "EYEWITNESS SHOWDOWN",
+    "howto": "Here’s how it works. Tonight’s surveys were taken from the people who were actually THERE. Well… if they’d had clipboards. Every answer comes straight from Scripture, and the most obvious answers are worth the most points.",
+    "faceoff": "Face-off players, hands on the buzzer. We asked 100 people who were there…",
+    "welcome": [
+      "Welcome, everybody, to EYEWITNESS SHOWDOWN!",
+      "Tonight we sent our survey team back in time. We asked Israelites, wedding guests, Noah’s neighbors, even a few lions, what they saw.",
+      "Before we start, let’s thank everyone who made tonight happen: [name the volunteers, the kitchen crew, the tech team].",
+      "The answers are all straight out of the Bible. Only the clipboards are made up."
+    ],
+    "prayer": "Lord, thank You for the stories of Your people, and for the laughter and fellowship we get to share tonight. Bless our time together, and help us play with joy and kindness. In Jesus’ name, amen.",
+    "teams": [
+      "Let’s meet our teams! Captain, tell us who you’ve got.",
+      "Quick question for each team: if you’d been in the wilderness with Moses, would you have complained about the manna? Be honest."
+    ],
+    "rounds": [
+      {
+        "intro": "Round one! We sent a survey taker into the wilderness with a clipboard and a LOT of water.",
+        "quips": [
+          "The Israelites missed the cucumbers, melons, leeks, onions and garlic of Egypt (Numbers 11:5). Somebody really loved salad.",
+          "God sent manna every morning for forty years (Exodus 16:35). That’s about 14,600 breakfasts in a row."
+        ]
+      },
+      {
+        "intro": "Round two! We caught up with the guests from a wedding in Cana.",
+        "quips": [
+          "The head waiter said everyone serves the good wine first, but this host saved the best for last (John 2:10).",
+          "Each stone jar held two or three firkins (John 2:6). That’s twenty to thirty gallons. Each!"
+        ]
+      },
+      {
+        "intro": "Round three, and the points are DOUBLE! We asked Noah’s neighbors what they thought of his little building project.",
+        "quips": [
+          "The ark was 300 cubits long (Genesis 6:15). That’s about one and a half football fields.",
+          "Noah was 600 years old when the flood came (Genesis 7:6). Never too old for a big project!"
+        ]
+      },
+      {
+        "intro": "Final round, and the points are TRIPLE! We asked the hungry crowd on the hillside about lunch.",
+        "quips": [
+          "5,000 men ate, plus the women and children (Matthew 14:21). Best potluck ever.",
+          "One boy’s lunch fed thousands, with twelve baskets of leftovers (John 6:13). Somebody had to carry those home."
+        ]
+      }
+    ],
+    "fast": {
+      "intro": "Our champions are playing FAST MONEY! Two players, five eyewitness surveys, and you need 200 points together to win.",
+      "quips": [
+        "Player two, we’re sending you out of the room. Don’t look back. We all know how that went for Lot’s wife (Genesis 19:26).",
+        "Just say the first thing that pops into your head, like you were standing right there!"
+      ],
+      "win": "Hallelujah! You did it! The eyewitnesses agree: you’re our Fast Money champions!",
+      "lose": "You didn’t quite hit 200, but you’re still blessed! Let’s hear it for them!"
+    },
+    "closing": [
+      "What a night! Let’s hear it one more time for both teams!",
+      "The people in these stories really were there, and what they saw still matters. “These are written, that ye might believe that Jesus is the Christ, the Son of God.” (John 20:31)",
+      "Thank you all for coming. Good night, and God bless!"
+    ]
+  }
+}

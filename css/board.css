@@ -79,6 +79,7 @@ body.idle { cursor: none; }
   opacity: 0; transform: translateY(-10px); transition: .4s; min-height: 70px;
 }
 .question.on { opacity: 1; transform: none; }
+.question.long { font-size: 32px; padding: 8px 32px; margin-top: 10px; min-height: 0; }
 
 .frame {
   position: relative; margin-top: 16px; width: 1640px; padding: 28px 34px; border-radius: 40px;

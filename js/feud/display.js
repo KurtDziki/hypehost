@@ -74,6 +74,27 @@ function buildFast() {
   $('.fm-board').classList.remove('enter'); void $('.fm-board').offsetWidth; $('.fm-board').classList.add('enter');
 }
 
+// Long answers: shrink the text to fit its tile, then allow two lines if needed
+function fitText() {
+  $$('.ans, .fm-ans span').forEach((el) => {
+    const w = el.clientWidth;
+    if (!w) return;
+    const key = `${el.textContent}|${w}`;
+    if (el.dataset.fit === key) return;
+    el.style.fontSize = ''; el.style.whiteSpace = ''; el.style.lineHeight = '';
+    const base = parseFloat(getComputedStyle(el).fontSize);
+    let size = base;
+    while (el.scrollWidth > w + 1 && size > base * 0.62) { size -= 2; el.style.fontSize = `${size}px`; }
+    if (el.scrollWidth > w + 1) {
+      el.style.whiteSpace = 'normal'; el.style.lineHeight = '1.02';
+      size = base * 0.62; el.style.fontSize = `${size}px`;
+      const maxH = el.parentElement.clientHeight * 0.88; // two lines inside the tile
+      while (el.scrollHeight > maxH && size > base * 0.4) { size -= 2; el.style.fontSize = `${size}px`; }
+    }
+    el.dataset.fit = key;
+  });
+}
+
 function render(prev) {
   stage.className = `stage theme-${g.theme || 'classic'}`;
   $('#tTitle').textContent = g.title || 'SURVEY SHOWDOWN';
@@ -97,6 +118,7 @@ function render(prev) {
   $('#mult').classList.toggle('on', r.mult > 1);
   const q = $('#question');
   q.textContent = r.q; q.classList.toggle('on', !!g.showQuestion && !!r.q);
+  q.classList.toggle('long', (r.q || '').length > 60);
   $$('#grid .tile').forEach((tile, i) => {
     const open = !!g.revealed[i];
     if (open && !tile.classList.contains('open') && built.view === g.view) { tile.classList.remove('flash'); void tile.offsetWidth; tile.classList.add('flash'); }
@@ -126,6 +148,7 @@ function render(prev) {
   $('.fm-total').classList.toggle('won', fmTotal(g, 0) + fmTotal(g, 1) >= g.fast.target);
 
   built.view = g.view;
+  fitText();
 }
 
 // -------------------------------------------------------------- effects ---
@@ -217,3 +240,4 @@ if (!preview) {
 }
 
 render();
+document.fonts?.ready.then(() => { $$('[data-fit]').forEach((el) => delete el.dataset.fit); fitText(); });
