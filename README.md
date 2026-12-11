@@ -44,6 +44,18 @@ All built-in sounds are original and generated in code (see `js/synth.js`), so H
 
 The TV display and the controls talk to each other inside one browser, so run both windows in the same browser on the same computer. The display also works from an iPad through screen mirroring (AirPlay / HDMI adapter), but that mirrors the whole iPad screen.
 
+## Host Notes (the host's iPad script)
+Open **https://kurtdziki.github.io/hypehost/host.html** on the iPad (or tap **Host Notes** in the app's top bar). It's a step-by-step script for the whole show: welcome, opening prayer, team intros, the rules, Rounds 1–4, picking the Fast Money team, Fast Money players 1 and 2, the big reveal and the closing.
+
+- Every step has **SAY** lines in big type, **DO** reminders, **fun lines** to pick from, and **BOARD** / **SOUND** tags that tell you (and the person at the laptop) what should happen on the TV and speakers.
+- Round steps show the question with the survey answers hidden behind **Tap to show answers**, so nobody in the front row reads them off your iPad.
+- Fast Money steps list all five questions in large print, plus a countdown timer just for you.
+- Move with the big **Back / Next** buttons, swipe left or right, or tap **☰** to jump to any step. **Aa** has text size, the answer-peek setting and the question set picker.
+- Type the team names on the first step and the script uses them. The screen stays awake while it's open, and the page remembers where you are.
+- Host Notes doesn't talk to the laptop. The host moves through the steps by hand, and the BOARD and SOUND tags keep both of you in step.
+- Lines come from the question set's `host` section (see `question-sets/christmas-church.json`). A set without one gets generic lines. In **Aa** you can switch to the Game Board questions saved on this device or load a question set file.
+- In Safari, **Share → Add to Home Screen** opens it full-screen like an app.
+
 ## Audio interfaces & the X32
 See **[docs/X32-SETUP.md](docs/X32-SETUP.md)** for step-by-step routing with a Behringer X32 and a Focusrite Scarlett 4i4.
 
@@ -70,6 +82,8 @@ js/boards/*.js             game boards — add a file here to add a new game
 js/feud/game.js            answer-board game state + sample questions
 js/feud/control.js         Game Board tab (host controls)
 js/feud/display.js         the TV display (board.html + css/board.css)
+js/host.js                 Host Notes, the host's iPad script (host.html + css/host.css)
+question-sets/             ready-made question sets with host lines
 assets/                    logo + app icons
 docs/X32-SETUP.md          interface / mixer routing guide
 ```

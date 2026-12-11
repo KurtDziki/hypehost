@@ -7,60 +7,168 @@
       "q": "Name something you'd find in a Nativity scene",
       "mult": 1,
       "answers": [
-        { "text": "Baby Jesus", "points": 26 },
-        { "text": "Mary", "points": 18 },
-        { "text": "Joseph", "points": 12 },
-        { "text": "Manger", "points": 10 },
-        { "text": "Sheep", "points": 8 },
-        { "text": "Wise Men", "points": 7 },
-        { "text": "Angel", "points": 6 },
-        { "text": "Donkey", "points": 5 },
-        { "text": "Star", "points": 4 }
+        {
+          "text": "Baby Jesus",
+          "points": 26
+        },
+        {
+          "text": "Mary",
+          "points": 18
+        },
+        {
+          "text": "Joseph",
+          "points": 12
+        },
+        {
+          "text": "Manger",
+          "points": 10
+        },
+        {
+          "text": "Sheep",
+          "points": 8
+        },
+        {
+          "text": "Wise Men",
+          "points": 7
+        },
+        {
+          "text": "Angel",
+          "points": 6
+        },
+        {
+          "text": "Donkey",
+          "points": 5
+        },
+        {
+          "text": "Star",
+          "points": 4
+        }
       ]
     },
     {
       "q": "Name something the Wise Men might bring if they shopped today",
       "mult": 1,
       "answers": [
-        { "text": "Gift card", "points": 24 },
-        { "text": "Diapers", "points": 19 },
-        { "text": "Baby clothes", "points": 12 },
-        { "text": "Toys", "points": 10 },
-        { "text": "Fruitcake", "points": 8 },
-        { "text": "Car seat", "points": 7 },
-        { "text": "Baby monitor", "points": 6 },
-        { "text": "Stroller", "points": 5 },
-        { "text": "Socks", "points": 4 }
+        {
+          "text": "Gift card",
+          "points": 24
+        },
+        {
+          "text": "Diapers",
+          "points": 19
+        },
+        {
+          "text": "Baby clothes",
+          "points": 12
+        },
+        {
+          "text": "Toys",
+          "points": 10
+        },
+        {
+          "text": "Fruitcake",
+          "points": 8
+        },
+        {
+          "text": "Car seat",
+          "points": 7
+        },
+        {
+          "text": "Baby monitor",
+          "points": 6
+        },
+        {
+          "text": "Stroller",
+          "points": 5
+        },
+        {
+          "text": "Socks",
+          "points": 4
+        }
       ]
     },
     {
       "q": "Name something that could go wrong at a church Christmas pageant",
       "mult": 2,
       "answers": [
-        { "text": "Kid forgets lines", "points": 25 },
-        { "text": "Costume falls off", "points": 16 },
-        { "text": "Baby cries", "points": 13 },
-        { "text": "Sheep wanders off", "points": 10 },
-        { "text": "Halo falls off", "points": 8 },
-        { "text": "Someone trips", "points": 7 },
-        { "text": "Candle mishap", "points": 6 },
-        { "text": "Kid waves at mom", "points": 5 },
-        { "text": "Wise Man drops gift", "points": 4 }
+        {
+          "text": "Kid forgets lines",
+          "points": 25
+        },
+        {
+          "text": "Costume falls off",
+          "points": 16
+        },
+        {
+          "text": "Baby cries",
+          "points": 13
+        },
+        {
+          "text": "Sheep wanders off",
+          "points": 10
+        },
+        {
+          "text": "Halo falls off",
+          "points": 8
+        },
+        {
+          "text": "Someone trips",
+          "points": 7
+        },
+        {
+          "text": "Candle mishap",
+          "points": 6
+        },
+        {
+          "text": "Kid waves at mom",
+          "points": 5
+        },
+        {
+          "text": "Wise Man drops gift",
+          "points": 4
+        }
       ]
     },
     {
       "q": "Name something people do during a long Christmas Eve service",
       "mult": 3,
       "answers": [
-        { "text": "Sing carols", "points": 22 },
-        { "text": "Light candles", "points": 17 },
-        { "text": "Fall asleep", "points": 14 },
-        { "text": "Pray", "points": 11 },
-        { "text": "Check the time", "points": 9 },
-        { "text": "Shush the kids", "points": 7 },
-        { "text": "Think about presents", "points": 6 },
-        { "text": "Cry happy tears", "points": 4 },
-        { "text": "Count ceiling tiles", "points": 3 }
+        {
+          "text": "Sing carols",
+          "points": 22
+        },
+        {
+          "text": "Light candles",
+          "points": 17
+        },
+        {
+          "text": "Fall asleep",
+          "points": 14
+        },
+        {
+          "text": "Pray",
+          "points": 11
+        },
+        {
+          "text": "Check the time",
+          "points": 9
+        },
+        {
+          "text": "Shush the kids",
+          "points": 7
+        },
+        {
+          "text": "Think about presents",
+          "points": 6
+        },
+        {
+          "text": "Cry happy tears",
+          "points": 4
+        },
+        {
+          "text": "Count ceiling tiles",
+          "points": 3
+        }
       ]
     }
   ],
@@ -68,57 +176,215 @@
     {
       "q": "Name an animal that might have been in the stable",
       "answers": [
-        { "text": "Donkey", "points": 38 },
-        { "text": "Sheep", "points": 24 },
-        { "text": "Cow", "points": 17 },
-        { "text": "Camel", "points": 9 },
-        { "text": "Ox", "points": 5 },
-        { "text": "Chicken", "points": 3 }
+        {
+          "text": "Donkey",
+          "points": 38
+        },
+        {
+          "text": "Sheep",
+          "points": 24
+        },
+        {
+          "text": "Cow",
+          "points": 17
+        },
+        {
+          "text": "Camel",
+          "points": 9
+        },
+        {
+          "text": "Ox",
+          "points": 5
+        },
+        {
+          "text": "Chicken",
+          "points": 3
+        }
       ]
     },
     {
       "q": "Name something you'd hate to find in your Christmas stocking",
       "answers": [
-        { "text": "Coal", "points": 41 },
-        { "text": "Socks", "points": 18 },
-        { "text": "Toothbrush", "points": 11 },
-        { "text": "A bill", "points": 8 },
-        { "text": "Fruitcake", "points": 7 },
-        { "text": "Underwear", "points": 5 }
+        {
+          "text": "Coal",
+          "points": 41
+        },
+        {
+          "text": "Socks",
+          "points": 18
+        },
+        {
+          "text": "Toothbrush",
+          "points": 11
+        },
+        {
+          "text": "A bill",
+          "points": 8
+        },
+        {
+          "text": "Fruitcake",
+          "points": 7
+        },
+        {
+          "text": "Underwear",
+          "points": 5
+        }
       ]
     },
     {
       "q": "Name a Christmas carol almost everyone knows the words to",
       "answers": [
-        { "text": "Silent Night", "points": 36 },
-        { "text": "Jingle Bells", "points": 20 },
-        { "text": "Joy to the World", "points": 15 },
-        { "text": "O Come All Ye Faithful", "points": 9 },
-        { "text": "Away in a Manger", "points": 8 },
-        { "text": "Hark! The Herald", "points": 5 }
+        {
+          "text": "Silent Night",
+          "points": 36
+        },
+        {
+          "text": "Jingle Bells",
+          "points": 20
+        },
+        {
+          "text": "Joy to the World",
+          "points": 15
+        },
+        {
+          "text": "O Come All Ye Faithful",
+          "points": 9
+        },
+        {
+          "text": "Away in a Manger",
+          "points": 8
+        },
+        {
+          "text": "Hark! The Herald",
+          "points": 5
+        }
       ]
     },
     {
       "q": "Name something Mary and Joseph wish they'd packed for Bethlehem",
       "answers": [
-        { "text": "Hotel reservation", "points": 30 },
-        { "text": "Food", "points": 22 },
-        { "text": "Blankets", "points": 15 },
-        { "text": "Diapers", "points": 11 },
-        { "text": "Extra clothes", "points": 8 },
-        { "text": "A map", "points": 5 }
+        {
+          "text": "Hotel reservation",
+          "points": 30
+        },
+        {
+          "text": "Food",
+          "points": 22
+        },
+        {
+          "text": "Blankets",
+          "points": 15
+        },
+        {
+          "text": "Diapers",
+          "points": 11
+        },
+        {
+          "text": "Extra clothes",
+          "points": 8
+        },
+        {
+          "text": "A map",
+          "points": 5
+        }
       ]
     },
     {
       "q": "Name something people eat too much of at Christmas dinner",
       "answers": [
-        { "text": "Ham", "points": 28 },
-        { "text": "Cookies", "points": 20 },
-        { "text": "Mashed potatoes", "points": 14 },
-        { "text": "Pie", "points": 12 },
-        { "text": "Turkey", "points": 10 },
-        { "text": "Rolls", "points": 6 }
+        {
+          "text": "Ham",
+          "points": 28
+        },
+        {
+          "text": "Cookies",
+          "points": 20
+        },
+        {
+          "text": "Mashed potatoes",
+          "points": 14
+        },
+        {
+          "text": "Pie",
+          "points": 12
+        },
+        {
+          "text": "Turkey",
+          "points": 10
+        },
+        {
+          "text": "Rolls",
+          "points": 6
+        }
       ]
     }
-  ]
+  ],
+  "host": {
+    "event": "Christmas Showdown",
+    "welcome": [
+      "Merry Christmas, everybody! Welcome to CHRISTMAS SHOWDOWN!",
+      "Tonight two teams go head to head to guess what 100 people said about the most wonderful time of the year.",
+      "Before we start, let’s thank everyone who made tonight happen: [name the volunteers, the kitchen crew, the tech team].",
+      "And remember: no matter who wins tonight, the best gift was already given, in a manger in Bethlehem."
+    ],
+    "prayer": "Lord, thank You for the gift of Your Son, for this church family, and for the gift of laughter. Bless our time together tonight, and let everything we do point back to You. In Jesus’ name, Amen.",
+    "teams": [
+      "Let’s meet our teams! Captain, tell us who you’ve got.",
+      "Quick question for each team: who here has ever played a sheep in a Christmas pageant?",
+      "Any shepherds? Any angels? Any wise guys? I mean, Wise Men?"
+    ],
+    "rounds": [
+      {
+        "intro": "Round one! We asked 100 people to think about that famous night in Bethlehem.",
+        "quips": [
+          "If you say “a lawn flamingo,” that’s your neighbor’s Nativity scene.",
+          "After the #1 answer: Well of course He’s number one, He’s the reason for the season!",
+          "If someone says “Santa”: Santa in the manger? That’s a crossover episode.",
+          "Careful, the Wise Men showed up late, so they might be low on the board!"
+        ]
+      },
+      {
+        "intro": "Round two! Gold, frankincense and myrrh were great, but what if the Wise Men did their shopping today?",
+        "quips": [
+          "Gold, frankincense, myrrh… or a gift card. Basically the same thing, right?",
+          "Remember, whatever they bring has to fit on a camel.",
+          "Diapers! Now THAT is a practical Wise Man.",
+          "After a strike: Somebody check the receipt!"
+        ]
+      },
+      {
+        "intro": "Round three, and the points are now DOUBLE! This one is about every church’s favorite tradition: the Christmas pageant.",
+        "quips": [
+          "Raise your hand if you’ve seen a pageant where something went wrong. …Yep, that’s everybody.",
+          "No names, please. Some of these shepherds are in the room!",
+          "I heard a shepherd once tried to sell a sheep to the front row.",
+          "The real miracle is that we finish every year."
+        ]
+      },
+      {
+        "intro": "Final round, and the points are TRIPLE! Anybody can still win this. We asked 100 people what folks do during a long Christmas Eve service.",
+        "quips": [
+          "Pastor, you might want to cover your ears for this one.",
+          "Fall asleep? Not at THIS church… right?",
+          "Counting ceiling tiles? For the record, I already know the number. Don’t ask.",
+          "Shushing the kids is a spiritual gift, and some of you are very gifted."
+        ]
+      }
+    ],
+    "fast": {
+      "intro": "Our champions are playing FAST MONEY! Two players, five questions, and you need 200 points together to win.",
+      "quips": [
+        "Player two, we’re sending you out of the room. No peeking, Rudolph!",
+        "Just say the first thing that pops into your head. Don’t overthink it, it’s not a Christmas list."
+      ],
+      "win": "Joy to the world! You did it! Give it up for our Fast Money champions!",
+      "lose": "You didn’t quite hit 200, but you’re definitely still on the nice list! Let’s hear it for them!"
+    },
+    "closing": [
+      "What a night! Let’s hear it one more time for both of our teams!",
+      "Thank you all for coming, and thanks again to everyone who made tonight possible.",
+      "As we head home, remember why we celebrate. “Do not be afraid. I bring you good news that will cause great joy for all the people. Today in the town of David a Savior has been born to you; he is the Messiah, the Lord.” (Luke 2:10-11)",
+      "Merry Christmas, everybody. Drive safe, and God bless!"
+    ]
+  }
 }

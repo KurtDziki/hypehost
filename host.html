@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HypeHost · Host Notes</title>
+  <meta name="theme-color" content="#0b0a1f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Host Notes">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="css/host.css">
+</head>
+<body>
+  <header class="bar">
+    <button id="btnMenu" class="icon-btn" aria-label="All steps">☰</button>
+    <div class="titles">
+      <div id="stepCount" class="count">Step 1</div>
+      <h1 id="stepTitle">Host Notes</h1>
+    </div>
+    <button id="btnSettings" class="icon-btn" aria-label="Settings">Aa</button>
+  </header>
+  <div class="progress"><div id="progress"></div></div>
+
+  <main id="page" class="page" aria-live="polite"></main>
+
+  <footer class="nav">
+    <button id="btnPrev" class="nav-btn">◀ Back</button>
+    <button id="btnNext" class="nav-btn next">Next ▶</button>
+  </footer>
+
+  <!-- step list -->
+  <aside id="menu" class="drawer" hidden>
+    <div class="drawer-card">
+      <div class="drawer-head"><b>All steps</b><button class="icon-btn" data-close aria-label="Close">✕</button></div>
+      <ol id="stepList" class="step-list"></ol>
+    </div>
+  </aside>
+
+  <!-- settings -->
+  <aside id="settings" class="drawer right" hidden>
+    <div class="drawer-card">
+      <div class="drawer-head"><b>Settings</b><button class="icon-btn" data-close aria-label="Close">✕</button></div>
+      <label class="field">Question set
+        <select id="setSelect"></select>
+      </label>
+      <label class="file-btn">Load a question set file…<input type="file" id="setFile" accept=".json,application/json" hidden></label>
+      <div class="field">Text size
+        <div class="seg"><button data-size="-1">A−</button><button data-size="0">Reset</button><button data-size="1">A+</button></div>
+      </div>
+      <div class="field">Answers on question cards
+        <div class="seg"><button data-peek="hidden">Hidden until tapped</button><button data-peek="shown">Always shown</button></div>
+      </div>
+      <p class="hint">Hold the iPad facing you. The board operator runs the TV from the laptop; the <span class="cue board">BOARD</span> and <span class="cue sound">SOUND</span> tags tell you both what happens next.</p>
+      <p class="hint">Tip: in Safari, tap Share → Add to Home Screen to open Host Notes full-screen like an app.</p>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="js/host.js"></script>
+</body>
+</html>
