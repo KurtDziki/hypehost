@@ -69,6 +69,7 @@ h1 { margin: 2px 0 0; font-size: calc(30px * var(--scale)); font-weight: 900; li
 .answers li { counter-increment: a; display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,.25); border-radius: 10px; padding: 8px 12px; font-weight: 700; }
 .answers li::before { content: counter(a); width: 1.6em; height: 1.6em; display: grid; place-items: center; border-radius: 50%; background: #4a62ff; font-size: .8em; flex: none; }
 .answers .a { flex: 1; }
+.answers small { display: block; font-size: 12px; font-weight: 600; color: #b9c4ff; }
 .answers b { color: var(--gold); font-variant-numeric: tabular-nums; }
 .card.open .answers, body[data-peek="shown"] .answers { display: grid; }
 .card.open .peek, body[data-peek="shown"] .card:not(.fm) .peek { display: none; }

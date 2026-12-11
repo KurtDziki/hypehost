@@ -8,6 +8,13 @@ const STORE = 'hypehost.feud.v1';
 export const MAX_ANSWERS = 8;
 export const FM_QUESTIONS = 5;
 
+// Ready-made question sets that ship with the app (question-sets/*.json)
+export const BUILTIN_SETS = [
+  { id: 'christmas', name: 'Christmas Showdown (4 rounds)', url: 'question-sets/christmas-church.json' },
+  { id: 'bible1', name: 'Bible Showdown, game 1 (20 rounds)', url: 'question-sets/bible-game-1.json' },
+  { id: 'bible2', name: 'Bible Showdown, game 2 (20 rounds)', url: 'question-sets/bible-game-2.json' },
+];
+
 export const THEMES = {
   retro: { name: 'Classic TV (rolling tiles)' },
   classic: { name: 'Studio Blue' },

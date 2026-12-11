@@ -1,5 +1,5 @@
 // Host controls for the Survey Showdown answer board (the "Game" tab).
-import { loadGame, saveGame, defaultGame, openChannel, currentRound, fmTotal, exportQuestions, importQuestions, THEMES, MAX_ANSWERS, FM_QUESTIONS } from './game.js';
+import { loadGame, saveGame, defaultGame, openChannel, currentRound, fmTotal, exportQuestions, importQuestions, THEMES, MAX_ANSWERS, FM_QUESTIONS, BUILTIN_SETS } from './game.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const h = (tag, attrs = {}, ...kids) => {
@@ -279,6 +279,14 @@ export function initGame({ root, play, padEl, toast, showSheet }) {
     if (!f) return;
     try { importQuestions(g, await f.text()); commit(); fillQuestions(); toast(`Loaded ${g.rounds.length} rounds`); }
     catch (err) { toast(`Couldn’t load that file: ${err.message}`); }
+  });
+  const qb = $('#qBuiltin');
+  BUILTIN_SETS.forEach((b) => qb.append(h('option', { value: b.url }, b.name)));
+  qb.addEventListener('change', async () => {
+    const url = qb.value; const name = qb.selectedOptions[0].textContent; qb.value = '';
+    if (!url || !confirm(`Replace all questions with “${name}”?`)) return;
+    try { importQuestions(g, await (await fetch(url)).text()); commit(); fillQuestions(); toast(`Loaded ${g.rounds.length} rounds`); }
+    catch (err) { toast(`Couldn’t load that set: ${err.message}`); }
   });
   $('#qSample').addEventListener('click', () => {
     if (!confirm('Replace all questions with the sample set?')) return;

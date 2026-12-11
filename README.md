@@ -37,10 +37,11 @@ All built-in sounds are original and generated in code (see `js/synth.js`), so H
 
 ## The answer board (Game Board tab)
 1. Click **Game Board** at the top, then **📺 Open TV display**. Drag the new window onto your TV or projector and double-click it for full screen. The preview in the Game tab mirrors it live.
-2. **Questions & look** lets you edit the board title, color theme, every round's question, answers and points (single / double / triple), and the Fast Money survey. **Save question set** / **Load question set** store a whole game as a file, so you can prepare game nights ahead of time.
-3. **Running a round:** tap an answer to flip it on the TV (its points go into the bank, multiplied for double or triple rounds). Tap **✕ Strike** for wrong answers; on the third strike a big triple ✕ shows. **Face-off ✕** shows one ✕ without counting it. Use **+ Bank → Team** to award the points, then **▶** for the next round.
-4. **Fast Money:** for each answer, type it or pick it from the survey list (⌄), then tap **A** to show the answer and **#** to show its points. Start the **20s / 25s clock**, which also shows on the TV. **Cover Player 1** hides their answers while Player 2 plays, and **🏆 Winner!** fires the win banner and confetti.
-5. With **Auto sounds** on, reveals, strikes, banking and Fast Money points play the matching pads (including your own sounds on those pads).
+2. **Ready-made sets:** in **Questions & look**, pick one from **📖 Ready-made sets…**. Included: *Christmas Showdown* (4 rounds) and *Bible Showdown* games 1 and 2 (20 rounds each, every answer with its Bible reference). Host Notes on the iPad can use the same sets.
+3. **Questions & look** also lets you edit the board title, color theme, every round's question, answers and points (single / double / triple), and the Fast Money survey. **Save question set** / **Load question set** store a whole game as a file, so you can prepare game nights ahead of time.
+4. **Running a round:** tap an answer to flip it on the TV (its points go into the bank, multiplied for double or triple rounds). Tap **✕ Strike** for wrong answers; on the third strike a big triple ✕ shows. **Face-off ✕** shows one ✕ without counting it. Use **+ Bank → Team** to award the points, then **▶** for the next round.
+5. **Fast Money:** for each answer, type it or pick it from the survey list (⌄), then tap **A** to show the answer and **#** to show its points. Start the **20s / 25s clock**, which also shows on the TV. **Cover Player 1** hides their answers while Player 2 plays, and **🏆 Winner!** fires the win banner and confetti.
+6. With **Auto sounds** on, reveals, strikes, banking and Fast Money points play the matching pads (including your own sounds on those pads).
 
 The TV display and the controls talk to each other inside one browser, so run both windows in the same browser on the same computer. The display also works from an iPad through screen mirroring (AirPlay / HDMI adapter), but that mirrors the whole iPad screen.
 
@@ -48,7 +49,7 @@ The TV display and the controls talk to each other inside one browser, so run bo
 Open **https://kurtdziki.github.io/hypehost/host.html** on the iPad (or tap **Host Notes** in the app's top bar). It's a step-by-step script for the whole show: welcome, opening prayer, team intros, the rules, Rounds 1–4, picking the Fast Money team, Fast Money players 1 and 2, the big reveal and the closing.
 
 - Every step has **SAY** lines in big type, **DO** reminders, **fun lines** to pick from, and **BOARD** / **SOUND** tags that tell you (and the person at the laptop) what should happen on the TV and speakers.
-- Round steps show the question with the survey answers hidden behind **Tap to show answers**, so nobody in the front row reads them off your iPad.
+- Round steps show the question with the answers (and, for the Bible sets, each answer's verse) hidden behind **Tap to show answers**, so nobody in the front row reads them off your iPad.
 - Fast Money steps list all five questions in large print, plus a countdown timer just for you.
 - Move with the big **Back / Next** buttons, swipe left or right, or tap **☰** to jump to any step. **Aa** has text size, the answer-peek setting and the question set picker.
 - Type the team names on the first step and the script uses them. The screen stays awake while it's open, and the page remembers where you are.

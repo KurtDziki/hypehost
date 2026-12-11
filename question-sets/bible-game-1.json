@@ -1,0 +1,1166 @@
+{
+  "hypehost": "survey-showdown",
+  "version": 1,
+  "title": "BIBLE SHOWDOWN",
+  "rounds": [
+    {
+      "q": "Name a person who built or traveled on an ark",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Noah",
+          "points": 35,
+          "ref": "Genesis 6:22"
+        },
+        {
+          "text": "Shem",
+          "points": 25,
+          "ref": "Genesis 7:13"
+        },
+        {
+          "text": "Ham",
+          "points": 20,
+          "ref": "Genesis 7:13"
+        },
+        {
+          "text": "Japheth",
+          "points": 12,
+          "ref": "Genesis 7:13"
+        },
+        {
+          "text": "Noah's wife",
+          "points": 6,
+          "ref": "Genesis 7:13"
+        },
+        {
+          "text": "His sons' wives",
+          "points": 4,
+          "ref": "Genesis 7:13"
+        }
+      ]
+    },
+    {
+      "q": "Name something God created",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Adam and Eve",
+          "points": 35,
+          "ref": "Genesis 1:27"
+        },
+        {
+          "text": "Animals",
+          "points": 25,
+          "ref": "Genesis 1:24-25"
+        },
+        {
+          "text": "Sun, moon, and stars",
+          "points": 20,
+          "ref": "Genesis 1:16"
+        },
+        {
+          "text": "Trees and plants",
+          "points": 12,
+          "ref": "Genesis 1:11-12"
+        },
+        {
+          "text": "Oceans",
+          "points": 8,
+          "ref": "Genesis 1:10"
+        },
+        {
+          "text": "Light",
+          "points": 6,
+          "ref": "Genesis 1:3"
+        },
+        {
+          "text": "Sky",
+          "points": 4,
+          "ref": "Genesis 1:8"
+        },
+        {
+          "text": "Dry land",
+          "points": 2,
+          "ref": "Genesis 1:9-10"
+        }
+      ]
+    },
+    {
+      "q": "Name a book of the Bible that starts with M",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Matthew",
+          "points": 35,
+          "ref": "Matthew 1:1"
+        },
+        {
+          "text": "Mark",
+          "points": 25,
+          "ref": "Mark 1:1"
+        },
+        {
+          "text": "Malachi",
+          "points": 20,
+          "ref": "Malachi 1:1"
+        },
+        {
+          "text": "Micah",
+          "points": 12,
+          "ref": "Micah 1:1"
+        }
+      ]
+    },
+    {
+      "q": "Name a famous woman in the Bible",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Mary, mother of Jesus",
+          "points": 35,
+          "ref": "Luke 1:30-31"
+        },
+        {
+          "text": "Eve",
+          "points": 25,
+          "ref": "Genesis 3:20"
+        },
+        {
+          "text": "Esther",
+          "points": 20,
+          "ref": "Esther 2:17"
+        },
+        {
+          "text": "Ruth",
+          "points": 12,
+          "ref": "Ruth 1:16"
+        },
+        {
+          "text": "Sarah",
+          "points": 8,
+          "ref": "Genesis 17:15-16"
+        },
+        {
+          "text": "Mary Magdalene",
+          "points": 6,
+          "ref": "John 20:18"
+        },
+        {
+          "text": "Rebekah",
+          "points": 4,
+          "ref": "Genesis 24:67"
+        },
+        {
+          "text": "Deborah",
+          "points": 2,
+          "ref": "Judges 4:4"
+        }
+      ]
+    },
+    {
+      "q": "Name one of the Ten Commandments",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Do not kill",
+          "points": 35,
+          "ref": "Exodus 20:13"
+        },
+        {
+          "text": "Do not steal",
+          "points": 25,
+          "ref": "Exodus 20:15"
+        },
+        {
+          "text": "Honor your parents",
+          "points": 20,
+          "ref": "Exodus 20:12"
+        },
+        {
+          "text": "Do not lie",
+          "points": 12,
+          "ref": "Exodus 20:16"
+        },
+        {
+          "text": "Do not commit adultery",
+          "points": 8,
+          "ref": "Exodus 20:14"
+        },
+        {
+          "text": "No other gods",
+          "points": 6,
+          "ref": "Exodus 20:3"
+        },
+        {
+          "text": "Keep the Sabbath",
+          "points": 4,
+          "ref": "Exodus 20:8"
+        },
+        {
+          "text": "Do not covet",
+          "points": 2,
+          "ref": "Exodus 20:17"
+        }
+      ]
+    },
+    {
+      "q": "Name an animal mentioned in the Bible",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Lion",
+          "points": 35,
+          "ref": "Daniel 6:16"
+        },
+        {
+          "text": "Donkey",
+          "points": 25,
+          "ref": "Numbers 22:28"
+        },
+        {
+          "text": "Sheep",
+          "points": 20,
+          "ref": "Luke 15:4"
+        },
+        {
+          "text": "Snake",
+          "points": 12,
+          "ref": "Genesis 3:1"
+        },
+        {
+          "text": "Dove",
+          "points": 8,
+          "ref": "Genesis 8:8"
+        },
+        {
+          "text": "Camel",
+          "points": 6,
+          "ref": "Matthew 19:24"
+        },
+        {
+          "text": "Fish",
+          "points": 4,
+          "ref": "Matthew 14:17"
+        },
+        {
+          "text": "Raven",
+          "points": 2,
+          "ref": "1 Kings 17:6"
+        }
+      ]
+    },
+    {
+      "q": "Name something people do at church",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Pray",
+          "points": 35,
+          "ref": "Acts 2:42"
+        },
+        {
+          "text": "Sing",
+          "points": 25,
+          "ref": "Colossians 3:16"
+        },
+        {
+          "text": "Worship",
+          "points": 20,
+          "ref": "John 4:24"
+        },
+        {
+          "text": "Give offerings",
+          "points": 12,
+          "ref": "2 Corinthians 9:7"
+        },
+        {
+          "text": "Listen to preaching",
+          "points": 8,
+          "ref": "2 Timothy 4:2"
+        },
+        {
+          "text": "Take communion",
+          "points": 6,
+          "ref": "1 Corinthians 11:24-26"
+        },
+        {
+          "text": "Fellowship",
+          "points": 4,
+          "ref": "Acts 2:42"
+        },
+        {
+          "text": "Read Scripture",
+          "points": 2,
+          "ref": "1 Timothy 4:13"
+        }
+      ]
+    },
+    {
+      "q": "Name someone in the Bible who had a dream",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Joseph (son of Jacob)",
+          "points": 35,
+          "ref": "Genesis 37:5"
+        },
+        {
+          "text": "Pharaoh",
+          "points": 25,
+          "ref": "Genesis 41:1"
+        },
+        {
+          "text": "Daniel",
+          "points": 20,
+          "ref": "Daniel 7:1"
+        },
+        {
+          "text": "Joseph (Mary's husband)",
+          "points": 12,
+          "ref": "Matthew 1:20"
+        },
+        {
+          "text": "Nebuchadnezzar",
+          "points": 8,
+          "ref": "Daniel 2:1"
+        },
+        {
+          "text": "Jacob",
+          "points": 6,
+          "ref": "Genesis 28:12"
+        },
+        {
+          "text": "Solomon",
+          "points": 4,
+          "ref": "1 Kings 3:5"
+        },
+        {
+          "text": "Pilate's wife",
+          "points": 2,
+          "ref": "Matthew 27:19"
+        }
+      ]
+    },
+    {
+      "q": "Name something David used to defeat Goliath",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Sling",
+          "points": 35,
+          "ref": "1 Samuel 17:50"
+        },
+        {
+          "text": "Stone",
+          "points": 25,
+          "ref": "1 Samuel 17:49"
+        },
+        {
+          "text": "Faith in God",
+          "points": 20,
+          "ref": "1 Samuel 17:45"
+        },
+        {
+          "text": "Goliath's own sword",
+          "points": 6,
+          "ref": "1 Samuel 17:51"
+        },
+        {
+          "text": "Shepherd's bag",
+          "points": 4,
+          "ref": "1 Samuel 17:40, 49"
+        }
+      ]
+    },
+    {
+      "q": "Name a miracle Jesus performed",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Walked on water",
+          "points": 35,
+          "ref": "Matthew 14:25"
+        },
+        {
+          "text": "Fed 5,000 people",
+          "points": 25,
+          "ref": "Matthew 14:21"
+        },
+        {
+          "text": "Turned water into wine",
+          "points": 20,
+          "ref": "John 2:9"
+        },
+        {
+          "text": "Healed the blind",
+          "points": 12,
+          "ref": "John 9:7"
+        },
+        {
+          "text": "Raised Lazarus",
+          "points": 8,
+          "ref": "John 11:44"
+        },
+        {
+          "text": "Calmed the storm",
+          "points": 6,
+          "ref": "Mark 4:39"
+        },
+        {
+          "text": "Healed lepers",
+          "points": 4,
+          "ref": "Luke 17:14"
+        },
+        {
+          "text": "Cast out demons",
+          "points": 2,
+          "ref": "Mark 5:13"
+        }
+      ]
+    },
+    {
+      "q": "Name someone who was thrown into prison in the Bible",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Paul",
+          "points": 35,
+          "ref": "Acts 16:23"
+        },
+        {
+          "text": "Peter",
+          "points": 25,
+          "ref": "Acts 12:4"
+        },
+        {
+          "text": "Joseph",
+          "points": 20,
+          "ref": "Genesis 39:20"
+        },
+        {
+          "text": "Silas",
+          "points": 12,
+          "ref": "Acts 16:23"
+        },
+        {
+          "text": "John the Baptist",
+          "points": 8,
+          "ref": "Matthew 14:3"
+        },
+        {
+          "text": "Jeremiah",
+          "points": 6,
+          "ref": "Jeremiah 37:15"
+        },
+        {
+          "text": "Samson",
+          "points": 4,
+          "ref": "Judges 16:21"
+        },
+        {
+          "text": "Barabbas",
+          "points": 2,
+          "ref": "Luke 23:19"
+        }
+      ]
+    },
+    {
+      "q": "Name something associated with Moses",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Parting the Red Sea",
+          "points": 35,
+          "ref": "Exodus 14:21"
+        },
+        {
+          "text": "Ten Commandments",
+          "points": 25,
+          "ref": "Exodus 34:28"
+        },
+        {
+          "text": "Burning bush",
+          "points": 20,
+          "ref": "Exodus 3:2"
+        },
+        {
+          "text": "Staff",
+          "points": 12,
+          "ref": "Exodus 4:2-4"
+        },
+        {
+          "text": "Pharaoh",
+          "points": 8,
+          "ref": "Exodus 5:1"
+        },
+        {
+          "text": "Basket in the Nile",
+          "points": 6,
+          "ref": "Exodus 2:3"
+        },
+        {
+          "text": "Ten plagues",
+          "points": 4,
+          "ref": "Exodus 7–12"
+        },
+        {
+          "text": "Aaron",
+          "points": 2,
+          "ref": "Exodus 4:14"
+        }
+      ]
+    },
+    {
+      "q": "Name a Bible character known for being strong",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Samson",
+          "points": 35,
+          "ref": "Judges 15:15"
+        },
+        {
+          "text": "David",
+          "points": 25,
+          "ref": "1 Samuel 17:34-36"
+        },
+        {
+          "text": "Goliath",
+          "points": 20,
+          "ref": "1 Samuel 17:4"
+        },
+        {
+          "text": "Joshua",
+          "points": 12,
+          "ref": "Joshua 1:6-9"
+        },
+        {
+          "text": "Caleb",
+          "points": 6,
+          "ref": "Joshua 14:11"
+        },
+        {
+          "text": "Benaiah",
+          "points": 4,
+          "ref": "2 Samuel 23:20"
+        }
+      ]
+    },
+    {
+      "q": "Name something people pray for",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Healing",
+          "points": 35,
+          "ref": "James 5:14-15"
+        },
+        {
+          "text": "Family",
+          "points": 25,
+          "ref": "Job 1:5"
+        },
+        {
+          "text": "Money/finances",
+          "points": 20,
+          "ref": "Matthew 6:11"
+        },
+        {
+          "text": "Forgiveness",
+          "points": 12,
+          "ref": "Matthew 6:12"
+        },
+        {
+          "text": "Protection",
+          "points": 8,
+          "ref": "Matthew 6:13"
+        },
+        {
+          "text": "Wisdom",
+          "points": 6,
+          "ref": "James 1:5"
+        },
+        {
+          "text": "Our leaders",
+          "points": 4,
+          "ref": "1 Timothy 2:1-2"
+        },
+        {
+          "text": "God's will",
+          "points": 2,
+          "ref": "Matthew 6:10"
+        }
+      ]
+    },
+    {
+      "q": "Name someone Jesus raised from the dead",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Lazarus",
+          "points": 35,
+          "ref": "John 11:43-44"
+        },
+        {
+          "text": "Jairus's daughter",
+          "points": 25,
+          "ref": "Mark 5:41-42"
+        },
+        {
+          "text": "Widow's son",
+          "points": 20,
+          "ref": "Luke 7:14-15"
+        }
+      ]
+    },
+    {
+      "q": "Name a place mentioned in the Bible",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Jerusalem",
+          "points": 35,
+          "ref": "Joshua 10:1"
+        },
+        {
+          "text": "Bethlehem",
+          "points": 25,
+          "ref": "Luke 2:4"
+        },
+        {
+          "text": "Egypt",
+          "points": 20,
+          "ref": "Genesis 12:10"
+        },
+        {
+          "text": "Nazareth",
+          "points": 12,
+          "ref": "Luke 2:39"
+        },
+        {
+          "text": "Jericho",
+          "points": 8,
+          "ref": "Joshua 6:20"
+        },
+        {
+          "text": "Babylon",
+          "points": 6,
+          "ref": "Daniel 1:1"
+        },
+        {
+          "text": "Galilee",
+          "points": 4,
+          "ref": "Matthew 4:18"
+        },
+        {
+          "text": "Rome",
+          "points": 2,
+          "ref": "Acts 28:16"
+        }
+      ]
+    },
+    {
+      "q": "Name someone who betrayed or denied Jesus",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Judas Iscariot",
+          "points": 35,
+          "ref": "Matthew 26:14-16"
+        },
+        {
+          "text": "Peter",
+          "points": 25,
+          "ref": "Matthew 26:69-75"
+        }
+      ]
+    },
+    {
+      "q": "Name something associated with the story of Jonah",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Great fish",
+          "points": 35,
+          "ref": "Jonah 1:17"
+        },
+        {
+          "text": "Nineveh",
+          "points": 25,
+          "ref": "Jonah 1:2"
+        },
+        {
+          "text": "Boat",
+          "points": 20,
+          "ref": "Jonah 1:3"
+        },
+        {
+          "text": "Storm",
+          "points": 12,
+          "ref": "Jonah 1:4"
+        },
+        {
+          "text": "Running from God",
+          "points": 8,
+          "ref": "Jonah 1:3"
+        },
+        {
+          "text": "Thrown overboard",
+          "points": 6,
+          "ref": "Jonah 1:15"
+        },
+        {
+          "text": "Three days and nights",
+          "points": 4,
+          "ref": "Jonah 1:17"
+        },
+        {
+          "text": "The plant",
+          "points": 2,
+          "ref": "Jonah 4:6"
+        }
+      ]
+    },
+    {
+      "q": "Name one of the fruits of the Spirit",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Love",
+          "points": 35,
+          "ref": "Galatians 5:22"
+        },
+        {
+          "text": "Joy",
+          "points": 25,
+          "ref": "Galatians 5:22"
+        },
+        {
+          "text": "Peace",
+          "points": 20,
+          "ref": "Galatians 5:22"
+        },
+        {
+          "text": "Patience",
+          "points": 12,
+          "ref": "Galatians 5:22"
+        },
+        {
+          "text": "Kindness",
+          "points": 8,
+          "ref": "Galatians 5:22"
+        },
+        {
+          "text": "Goodness",
+          "points": 6,
+          "ref": "Galatians 5:22"
+        },
+        {
+          "text": "Faithfulness",
+          "points": 4,
+          "ref": "Galatians 5:22"
+        },
+        {
+          "text": "Self-control",
+          "points": 2,
+          "ref": "Galatians 5:23"
+        }
+      ]
+    },
+    {
+      "q": "Name something associated with the birth of Jesus",
+      "mult": 1,
+      "answers": [
+        {
+          "text": "Manger",
+          "points": 35,
+          "ref": "Luke 2:7"
+        },
+        {
+          "text": "Mary and Joseph",
+          "points": 25,
+          "ref": "Luke 2:4-5"
+        },
+        {
+          "text": "Shepherds",
+          "points": 20,
+          "ref": "Luke 2:8"
+        },
+        {
+          "text": "Angels",
+          "points": 12,
+          "ref": "Luke 2:13"
+        },
+        {
+          "text": "Star",
+          "points": 8,
+          "ref": "Matthew 2:2"
+        },
+        {
+          "text": "Wise Men",
+          "points": 6,
+          "ref": "Matthew 2:1"
+        },
+        {
+          "text": "Bethlehem",
+          "points": 4,
+          "ref": "Luke 2:4"
+        },
+        {
+          "text": "Swaddling clothes",
+          "points": 2,
+          "ref": "Luke 2:7"
+        }
+      ]
+    }
+  ],
+  "fast": [
+    {
+      "q": "Name one of the twelve sons of Jacob",
+      "answers": [
+        {
+          "text": "Joseph",
+          "points": 32,
+          "ref": "Genesis 35:24"
+        },
+        {
+          "text": "Benjamin",
+          "points": 24,
+          "ref": "Genesis 35:24"
+        },
+        {
+          "text": "Judah",
+          "points": 17,
+          "ref": "Genesis 35:23"
+        },
+        {
+          "text": "Levi",
+          "points": 12,
+          "ref": "Genesis 35:23"
+        },
+        {
+          "text": "Reuben",
+          "points": 9,
+          "ref": "Genesis 35:23"
+        },
+        {
+          "text": "Dan",
+          "points": 6,
+          "ref": "Genesis 35:25"
+        }
+      ]
+    },
+    {
+      "q": "Name a book in the New Testament",
+      "answers": [
+        {
+          "text": "Matthew",
+          "points": 32,
+          "ref": ""
+        },
+        {
+          "text": "John",
+          "points": 24,
+          "ref": ""
+        },
+        {
+          "text": "Revelation",
+          "points": 17,
+          "ref": ""
+        },
+        {
+          "text": "Acts",
+          "points": 12,
+          "ref": ""
+        },
+        {
+          "text": "Romans",
+          "points": 9,
+          "ref": ""
+        },
+        {
+          "text": "Luke",
+          "points": 6,
+          "ref": ""
+        }
+      ]
+    },
+    {
+      "q": "Finish this: Jesus said, “I am the…”",
+      "answers": [
+        {
+          "text": "Good Shepherd",
+          "points": 32,
+          "ref": "John 10:11"
+        },
+        {
+          "text": "Light of the world",
+          "points": 24,
+          "ref": "John 8:12"
+        },
+        {
+          "text": "Bread of life",
+          "points": 17,
+          "ref": "John 6:35"
+        },
+        {
+          "text": "Way, the truth, and the life",
+          "points": 12,
+          "ref": "John 14:6"
+        },
+        {
+          "text": "Vine",
+          "points": 9,
+          "ref": "John 15:5"
+        },
+        {
+          "text": "Door",
+          "points": 6,
+          "ref": "John 10:9"
+        }
+      ]
+    },
+    {
+      "q": "Name one of the plagues of Egypt",
+      "answers": [
+        {
+          "text": "Frogs",
+          "points": 32,
+          "ref": "Exodus 8:6"
+        },
+        {
+          "text": "Locusts",
+          "points": 24,
+          "ref": "Exodus 10:13"
+        },
+        {
+          "text": "Water into blood",
+          "points": 17,
+          "ref": "Exodus 7:20"
+        },
+        {
+          "text": "Death of the firstborn",
+          "points": 12,
+          "ref": "Exodus 12:29"
+        },
+        {
+          "text": "Darkness",
+          "points": 9,
+          "ref": "Exodus 10:22"
+        },
+        {
+          "text": "Hail",
+          "points": 6,
+          "ref": "Exodus 9:23"
+        }
+      ]
+    },
+    {
+      "q": "Name one of the twelve disciples",
+      "answers": [
+        {
+          "text": "Peter",
+          "points": 32,
+          "ref": "Matthew 10:2"
+        },
+        {
+          "text": "John",
+          "points": 24,
+          "ref": "Matthew 10:2"
+        },
+        {
+          "text": "Judas",
+          "points": 17,
+          "ref": "Matthew 10:4"
+        },
+        {
+          "text": "Thomas",
+          "points": 12,
+          "ref": "Matthew 10:3"
+        },
+        {
+          "text": "Andrew",
+          "points": 9,
+          "ref": "Matthew 10:2"
+        },
+        {
+          "text": "Matthew",
+          "points": 6,
+          "ref": "Matthew 10:3"
+        }
+      ]
+    }
+  ],
+  "host": {
+    "event": "BIBLE SHOWDOWN",
+    "howto": "Here’s how it works. Every question has answers straight from the Bible on the board. The bigger the answer, the more points it’s worth.",
+    "faceoff": "Face-off players, hands on the buzzer. Top answers are on the board…",
+    "welcome": [
+      "Welcome, everybody, to BIBLE SHOWDOWN!",
+      "Tonight two teams go head to head to see who knows the Good Book best.",
+      "Before we start, let’s thank everyone who made tonight happen: [name the volunteers, the kitchen crew, the tech team].",
+      "Every answer on tonight’s board comes straight from Scripture, so if you know your Bible, you’re in good shape."
+    ],
+    "prayer": "Lord, thank You for this time together, for Your Word, and for every person in this room. Bless our fun and our fellowship tonight, and help us play with kindness and good humor. In Jesus’ name, amen.",
+    "teams": [
+      "Let’s meet our teams! Captain, tell us who you’ve got.",
+      "Quick question for each team: who here has read the whole Bible cover to cover? Be honest. We’re in church."
+    ],
+    "fast": {
+      "intro": "Our champions are playing FAST MONEY! Two players, five Bible questions, and you need 200 points together to win.",
+      "quips": [
+        "Player two, we’re sending you out of the room. And remember Lot’s wife: don’t look back (Genesis 19:26)!",
+        "Just say the first thing that pops into your head. No looking it up in your Bible app!"
+      ],
+      "win": "Hallelujah! You did it! Give it up for our Fast Money champions!",
+      "lose": "You didn’t quite hit 200, but you’re still blessed! Let’s hear it for them!"
+    },
+    "closing": [
+      "What a night! Let’s hear it one more time for both teams!",
+      "“Thy word is a lamp unto my feet, and a light unto my path.” (Psalm 119:105) Keep reading it!",
+      "Thank you all for coming. Good night, and God bless!"
+    ],
+    "rounds": [
+      {
+        "intro": "Let’s start at the very beginning of the boat business!",
+        "quips": [
+          "Only eight people were on board, so this board fills up fast (1 Peter 3:20).",
+          "If someone says “Moses”: the King James actually calls his basket an “ark of bulrushes” (Exodus 2:3)! Not on our board, though."
+        ]
+      },
+      {
+        "intro": "Here’s an easy one. Technically, every answer is correct!",
+        "quips": [
+          "Day one: light. Day seven: rest. Sounds like a good plan to me (Genesis 2:2).",
+          "If you say “the platypus”… He did make it, but it’s not on our board!"
+        ]
+      },
+      {
+        "intro": "Only four of these in the Protestant Bible, so every answer counts!",
+        "quips": [
+          "Malachi is the very last book of the Old Testament.",
+          "If you say “Maccabees”: that’s in some Bibles, but not on our board."
+        ]
+      },
+      {
+        "intro": "Ladies first! Let’s talk about the great women of Scripture.",
+        "quips": [
+          "Esther became queen “for such a time as this” (Esther 4:14).",
+          "Sarah had a baby at ninety. Talk about a late bloomer (Genesis 17:17)!"
+        ]
+      },
+      {
+        "intro": "Ten commandments, but only eight spots on our board. Let’s see what you remember!",
+        "quips": [
+          "“Thou shalt not talk during the sermon” is not one of them… but please don’t.",
+          "Moses got these on two tablets of stone, written by the finger of God (Exodus 31:18)."
+        ]
+      },
+      {
+        "intro": "Time for the Bible zoo!",
+        "quips": [
+          "Balaam’s donkey actually talked back to him (Numbers 22:28).",
+          "If someone says “unicorn”: the King James does mention one (Numbers 23:22), but it’s not on our board!"
+        ]
+      },
+      {
+        "intro": "This one should be easy. You’re sitting in one!",
+        "quips": [
+          "If you say “nap during the sermon”: Eutychus tried that in Acts 20:9. He fell out a window!",
+          "Acts 2:42 says they devoted themselves to teaching, fellowship, breaking bread and prayer."
+        ]
+      },
+      {
+        "intro": "Sweet dreams, everybody! Let’s see who was sleeping in Scripture.",
+        "quips": [
+          "Joseph told his brothers about his dreams, and it did not go well (Genesis 37:8).",
+          "Jacob dreamed of a ladder reaching all the way to heaven (Genesis 28:12)."
+        ]
+      },
+      {
+        "intro": "The ultimate underdog story!",
+        "quips": [
+          "David picked up five smooth stones but only needed one (1 Samuel 17:40, 49).",
+          "He took off Saul’s armor because he wasn’t used to it (1 Samuel 17:39)."
+        ]
+      },
+      {
+        "intro": "So many to choose from!",
+        "quips": [
+          "John says if every one were written down, the world couldn’t hold the books (John 21:25).",
+          "Water into wine at a wedding in Cana was His first sign (John 2:11)."
+        ]
+      },
+      {
+        "intro": "Let’s visit the Bible’s jailhouse.",
+        "quips": [
+          "Paul and Silas sang hymns at midnight, then an earthquake opened the doors (Acts 16:25-26).",
+          "An angel walked Peter right out past the guards (Acts 12:7-10)."
+        ]
+      },
+      {
+        "intro": "Let my people… play!",
+        "quips": [
+          "Moses lived to 120 and his eyes never grew dim (Deuteronomy 34:7).",
+          "His staff turned into a snake. Imagine reaching for your walking stick after that (Exodus 4:3)!"
+        ]
+      },
+      {
+        "intro": "Time to flex those Bible muscles!",
+        "quips": [
+          "Samson’s strength was tied to his hair, so haircut day was a big deal (Judges 16:17).",
+          "Benaiah killed a lion in a pit on a snowy day (2 Samuel 23:20). Look it up!"
+        ]
+      },
+      {
+        "intro": "Every head bowed, every eye on the board!",
+        "quips": [
+          "Philippians 4:6: in everything, by prayer, let your requests be made known to God.",
+          "Don’t pray for the right answer during the face-off. That’s cheating. Probably."
+        ]
+      },
+      {
+        "intro": "Only three answers on this board, so this one is tough!",
+        "quips": [
+          "Lazarus had been in the tomb four days (John 11:39).",
+          "Jesus told Jairus’s daughter, “Talitha cumi,” little girl, arise (Mark 5:41)."
+        ]
+      },
+      {
+        "intro": "Pack your bags, we’re going on a Bible road trip!",
+        "quips": [
+          "Jericho’s walls came down after seven days of marching (Joshua 6:15-20).",
+          "If you say “the Garden of Eden”: it’s in the Bible, but not on our board!"
+        ]
+      },
+      {
+        "intro": "Only two answers on this board, so it’s a quick one!",
+        "quips": [
+          "Peter denied Him three times before the rooster crowed (Matthew 26:75), but Jesus restored him (John 21:15-17).",
+          "Judas sold Him out for thirty pieces of silver (Matthew 26:15)."
+        ]
+      },
+      {
+        "intro": "Let’s dive into this one!",
+        "quips": [
+          "Three days and three nights in a fish (Jonah 1:17). That’s a long time to hold your breath.",
+          "Jonah got upset over a plant, and God had a talk with him about it (Jonah 4:9-11)."
+        ]
+      },
+      {
+        "intro": "Galatians 5, everybody. Nine fruits, but only eight spots on the board!",
+        "quips": [
+          "If you say “banana,” that’s the wrong kind of fruit.",
+          "Gentleness is the one that didn’t fit on the board. Give them a smile if they say it!"
+        ]
+      },
+      {
+        "intro": "Our last round, and it’s the best story ever told!",
+        "quips": [
+          "Swaddling clothes and a manger were the sign the angel gave the shepherds (Luke 2:12).",
+          "Fun fact: the Wise Men found Jesus in a house, not the stable (Matthew 2:11)."
+        ]
+      }
+    ]
+  }
+}

@@ -17,7 +17,7 @@ const h = (tag, attrs = {}, ...kids) => {
 };
 
 const STORE = 'hypehost.host.v1';
-const BUILTIN = [{ id: 'christmas', name: 'Christmas Showdown (built-in)', url: 'question-sets/christmas-church.json' }];
+import { BUILTIN_SETS as BUILTIN } from './feud/game.js';
 const S = Object.assign({ step: 0, size: 0, peek: 'hidden', source: 'christmas', custom: null, teams: ['', ''] }, JSON.parse(localStorage.getItem(STORE) || '{}'));
 const save = () => localStorage.setItem(STORE, JSON.stringify(S));
 
@@ -93,15 +93,15 @@ function buildSteps() {
   ] });
   out.push({ title: 'How to play', blocks: [
     { type: 'say', lines: [
-      'Here’s how it works. We surveyed 100 people, and the most popular answers are on the board.',
+      H.howto || 'Here’s how it works. We surveyed 100 people, and the most popular answers are on the board.',
       'Each round starts with a face-off. One player from each team, hand on the buzzer. First to buzz gets to answer.',
       'Whoever has the higher answer chooses: play the round, or pass it to the other team.',
       'The playing team goes down the line, one answer each. Find every answer on the board to win the points.',
       'But three wrong answers, three strikes, and the other team gets ONE chance to steal all the points.',
-      'Round three is worth double, round four is worth triple, and the team with the most points plays Fast Money!',
+      multLine(set.rounds),
     ] },
   ] });
-  set.rounds.slice(0, 4).forEach((r, i) => out.push(roundStep(r, i, H)));
+  set.rounds.forEach((r, i) => out.push(roundStep(r, i, H)));
   out.push({ title: 'Who goes to Fast Money?', blocks: [
     { type: 'cue', kind: 'board', text: 'Final scores on the TV' },
     { type: 'say', lines: ['Let’s look at the scoreboard…', 'And our winners, headed to FAST MONEY, are… [winning team]!'] },
@@ -145,13 +145,23 @@ function buildSteps() {
   return out;
 }
 
+// The rules line about double / triple rounds, from the set's own multipliers
+function multLine(rounds) {
+  const name = (i) => (i === rounds.length - 1 && i > 3 ? 'the last round' : `round ${i + 1}`);
+  const parts = rounds.map((r, i) => (r.mult > 1 ? `${name(i)} is worth ${r.mult === 2 ? 'double' : 'triple'}` : null)).filter(Boolean);
+  const tail = 'the team with the most points plays Fast Money!';
+  if (!parts.length) return `The team with the most points at the end of the night plays Fast Money!`;
+  const s = parts.join(', ');
+  return `${s[0].toUpperCase()}${s.slice(1)}, and ${tail}`;
+}
+
 function roundStep(r, i, H) {
   const extra = H.rounds?.[i] || {};
   const mult = r.mult === 3 ? 'TRIPLE' : r.mult === 2 ? 'DOUBLE' : '';
   return { title: `Round ${i + 1}${mult ? ` (${mult.toLowerCase()} points)` : ''}`, blocks: [
     { type: 'cue', kind: 'board', text: `Main Board, round ${i + 1}` },
     { type: 'cue', kind: 'sound', text: 'Face-Off Bed while players come up' },
-    { type: 'say', lines: [extra.intro || `Round ${i + 1}!${mult ? ` And the points are now ${mult}!` : ''}`, 'Face-off players, hands on the buzzer. We surveyed 100 people…'] },
+    { type: 'say', lines: [extra.intro || `Round ${i + 1}!${mult ? ` And the points are now ${mult}!` : ''}`, H.faceoff || 'Face-off players, hands on the buzzer. We surveyed 100 people…'] },
     { type: 'card', round: r, n: i + 1 },
     { type: 'do', items: [
       'First buzz answers. If it’s not #1, the other player gets a try.',
@@ -198,7 +208,7 @@ function block(b) {
 
 function card(r, n) {
   const total = r.answers.reduce((t, a) => t + (+a.points || 0), 0);
-  const list = h('ol', { class: 'answers' }, r.answers.map((a) => h('li', {}, h('span', { class: 'a' }, a.text), h('b', {}, a.points))));
+  const list = h('ol', { class: 'answers' }, r.answers.map((a) => h('li', {}, h('span', { class: 'a' }, a.text, a.ref ? h('small', {}, a.ref) : null), h('b', {}, a.points))));
   const peek = h('button', { class: 'peek', onclick: () => wrap.classList.toggle('open') }, 'Tap to show answers');
   const wrap = h('div', { class: 'card' },
     h('div', { class: 'card-top' }, h('span', { class: 'label' }, `Question ${n}`), r.mult > 1 ? h('span', { class: 'mult' }, r.mult === 2 ? 'DOUBLE' : 'TRIPLE') : null),
