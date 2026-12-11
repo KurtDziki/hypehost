@@ -1,9 +1,9 @@
 // HypeHost service worker: lets the app open with no internet connection.
 // Network first (so updates show up right away), cache as the fallback.
-const CACHE = 'hypehost-v5';
+const CACHE = 'hypehost-v6';
 const FILES = [
   './', 'index.html', 'css/styles.css', 'manifest.webmanifest',
-  'board.html', 'host.html', 'css/host.css', 'js/host.js', 'question-sets/christmas-church.json', 'question-sets/bible-game-1.json', 'question-sets/bible-game-2.json', 'css/board.css', 'js/feud/game.js', 'js/feud/control.js', 'js/feud/display.js',
+  'board.html', 'host.html', 'css/host.css', 'js/host.js', 'question-sets/christmas-church.json', 'question-sets/bible-01.json', 'question-sets/bible-02.json', 'question-sets/bible-03.json', 'question-sets/bible-04.json', 'question-sets/bible-05.json', 'question-sets/bible-06.json', 'question-sets/bible-07.json', 'question-sets/bible-08.json', 'question-sets/bible-09.json', 'question-sets/bible-10.json', 'css/board.css', 'js/feud/game.js', 'js/feud/control.js', 'js/feud/display.js',
   'js/app.js', 'js/engine.js', 'js/synth.js', 'js/storage.js', 'js/boards/survey-showdown.js',
   'assets/icon.svg', 'assets/logo.svg', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png',
 ];

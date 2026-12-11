@@ -17,7 +17,7 @@ const h = (tag, attrs = {}, ...kids) => {
 };
 
 const STORE = 'hypehost.host.v1';
-import { BUILTIN_SETS as BUILTIN } from './feud/game.js';
+import { BUILTIN_SETS as BUILTIN, drawFast, setIdOf } from './feud/game.js';
 const S = Object.assign({ step: 0, size: 0, peek: 'hidden', source: 'christmas', custom: null, teams: ['', ''] }, JSON.parse(localStorage.getItem(STORE) || '{}'));
 const save = () => localStorage.setItem(STORE, JSON.stringify(S));
 
@@ -51,10 +51,20 @@ async function loadSet() {
     S.source = 'christmas';
     set = await (await fetch(BUILTIN[0].url)).json();
   }
+  applyDraw();
   steps = buildSteps();
   S.step = Math.min(S.step, steps.length - 1);
   save(); fillSettings(); render();
 }
+
+// A set with a Fast Money pool: pick the same 5 questions the laptop picks
+function applyDraw() {
+  if (!set.fastPool?.length) return;
+  S.draws = S.draws || {};
+  const id = setIdOf(set);
+  set.fast = drawFast(set.fastPool, id, S.draws[id] || 1);
+}
+const drawNo = () => (S.draws || {})[setIdOf(set)] || 1;
 
 // ----------------------------------------------------------------- steps ---
 // block types: cue(kind,text) · say(lines) · do(items) · card(round) · quips(lines) · timer(secs) · teams · fmlist(player)
@@ -111,6 +121,7 @@ function buildSteps() {
   out.push({ title: 'Fast Money: setup', blocks: [
     { type: 'cue', kind: 'board', text: 'Switch the TV to Fast Money' },
     { type: 'cue', kind: 'sound', text: 'Fast Money theme' },
+    ...(set.fastPool ? [{ type: 'draw' }] : []),
     { type: 'say', lines: [H.fast.intro, 'Pick two players. Player two, you’ll step out where you can’t hear.', ...H.fast.quips] },
     { type: 'do', items: ['Send player 2 out of the room (or give them headphones with music).', 'Player 1 gets 20 seconds; player 2 gets 25.', 'If player 2 repeats an answer, you’ll hear the double buzz: say “Try again!”'] },
   ] });
@@ -202,6 +213,7 @@ function block(b) {
     case 'timer': return timer(b.secs);
     case 'teams': return teamsForm();
     case 'fmlist': return fmList();
+    case 'draw': return drawBox();
     default: return h('div');
   }
 }
@@ -226,6 +238,17 @@ function fmList() {
     h('button', { class: 'peek', onclick: () => wrap.classList.toggle('open') }, 'Tap to show survey answers'),
     h('div', { class: 'fm-answers' }, qs.map((q, i) => h('div', {}, h('b', {}, `${i + 1}. `), q.answers.map((a) => `${a.text} ${a.points}`).join(' · ')))));
   return wrap;
+}
+
+function drawBox() {
+  const again = () => {
+    if (!confirm('Draw 5 different Fast Money questions? The laptop needs to tap “Draw again” too.')) return;
+    const id = setIdOf(set); S.draws = S.draws || {}; S.draws[id] = drawNo() + 1;
+    applyDraw(); steps = buildSteps(); save(); render(); toast(`Fast Money draw ${drawNo()}`);
+  };
+  return h('div', { class: 'cue-row board' }, h('span', { class: 'cue board' }, 'CHECK'),
+    h('span', {}, `Fast Money draw ${drawNo()}. The laptop’s Fast Money panel should say the same number.`),
+    h('button', { class: 'draw-btn', onclick: again }, '🔀 Draw again'));
 }
 
 let tT;

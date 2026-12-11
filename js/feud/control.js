@@ -1,5 +1,5 @@
 // Host controls for the Survey Showdown answer board (the "Game" tab).
-import { loadGame, saveGame, defaultGame, openChannel, currentRound, fmTotal, exportQuestions, importQuestions, THEMES, MAX_ANSWERS, FM_QUESTIONS, BUILTIN_SETS } from './game.js';
+import { loadGame, saveGame, defaultGame, openChannel, currentRound, fmTotal, exportQuestions, importQuestions, THEMES, MAX_ANSWERS, FM_QUESTIONS, BUILTIN_SETS, redrawFast } from './game.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const h = (tag, attrs = {}, ...kids) => {
@@ -210,6 +210,12 @@ export function initGame({ root, play, padEl, toast, showSheet }) {
         h('span', { class: 'fm-tot' }, 'Total ', h('b', { class: tot >= f.target ? 'won' : '' }, tot), ' / goal '), goal,
         h('button', { class: 'btn btn-primary', onclick: A.fmWin }, '🏆 Winner!'),
         h('button', { class: 'btn chip', onclick: A.fmReset }, 'Clear')),
+      g.fastPool ? h('div', { class: 'g-actions' },
+        h('span', { class: 'hint' }, `Fast Money draw ${g.fmDraw || 1}: 5 random questions from this set’s pool of ${g.fastPool.length}. Host Notes shows the same draw number.`),
+        h('button', { class: 'btn chip', onclick: () => {
+          if (!confirm('Draw 5 different Fast Money questions? Ask the host to tap “Draw again” in Host Notes too.')) return;
+          redrawFast(g, (g.fmDraw || 1) + 1); A.fmReset(); commit(); toast(`Fast Money draw ${g.fmDraw}`);
+        } }, '🔀 Draw again')) : null,
       h('p', { class: 'hint' }, 'Type the answer (or pick it from the survey list ⌄), then tap A to show the answer and # to show the points. Cover Player 1 hides their answers while Player 2 plays.'));
   }
 
